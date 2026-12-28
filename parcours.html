@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!--
+  Page Parcours
+  Mes formations, mes expériences et ce que je veux faire après le BTS.
+
+  Mise en forme : base.css, profil.css (dossier assets/css)
+  Interactions : main.js (dossier assets/js)
+-->
+<html lang="fr">
+<head>
+  <!-- Accents bien affichés, et page adaptée à la largeur de l'écran -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Sécurité : le navigateur ne charge que les fichiers de ce site -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Titre de l'onglet, et description pour les moteurs de recherche -->
+  <title>Parcours · Hamou Djelloul</title>
+  <meta name="description" content="Le parcours de Hamou Djelloul : bac Systèmes Numériques, BTS SIO SLAM, stages et projet d'alternance en L3.">
+  <meta name="author" content="Hamou Djelloul">
+
+  <!-- Icône de l'onglet : theme.js met la bleue en mode sombre -->
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Mode clair ou sombre : à lire en premier, avant d'afficher la page -->
+  <script src="assets/js/theme.js"></script>
+
+  <!-- Mise en forme (CSS) et interactions (JavaScript) -->
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/profil.css">
+  <link rel="stylesheet" href="assets/css/robotnik.css">
+  <link rel="stylesheet" href="assets/css/animations.css" media="screen">
+  <link rel="stylesheet" href="assets/css/mode-sombre.css" media="screen">
+  <script src="assets/js/main.js" defer></script>
+  <!-- Robotnik, l'assistant du portfolio : ses réponses préparées, puis la fenêtre de discussion -->
+  <script src="assets/js/robotnik-reponses.js" defer></script>
+  <script src="assets/js/robotnik.js" defer></script>
+  <!-- Les lueurs, le curseur et les blocs qui arrivent en douceur -->
+  <script src="assets/js/animations.js" defer></script>
+</head>
+
+<body>
+  <!-- Lien caché, visible avec la touche Tab : il permet de sauter le menu -->
+  <a class="lien-contenu" href="#contenu">Aller au contenu</a>
+
+  <!-- ========== HAUT DE PAGE ========== -->
+  <!-- Mon nom, le menu et le contact. C'est le même code sur toutes les pages : à modifier dans chacune -->
+  <header class="entete">
+    <div class="entete__barre">
+      <a class="marque" href="index.html">Hamou Djelloul<span class="point" aria-hidden="true"></span></a>
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="parcours.html" aria-current="page">Parcours</a></li>
+          <li><a href="projets.html">Projets</a></li>
+          <li><a href="e5.html">Tableau E5</a></li>
+          <li><a href="veille.html">Veille</a></li>
+          <li><a href="certifications.html">Certifications</a></li>
+          <li><a href="cv.html">CV</a></li>
+        </ul>
+      </nav>
+      <div class="entete__droite">
+        <!-- Le soleil pour le mode clair, la lune pour le mode sombre (voir theme.js) -->
+        <div class="theme" role="group" aria-label="Couleurs du site">
+          <button class="theme__bouton" type="button" data-choix-theme="clair" aria-pressed="true" aria-label="Mode clair" title="Mode clair">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+            </svg>
+          </button>
+          <button class="theme__bouton" type="button" data-choix-theme="sombre" aria-pressed="false" aria-label="Mode sombre" title="Mode sombre">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
+          </button>
+        </div>
+        <a class="entete__contact" href="index.html#contact">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+          </svg>
+          <span>Me contacter</span>
+        </a>
+
+        <!-- Ce bouton s'affiche seulement sur tablette et téléphone, pour ouvrir le menu -->
+        <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== CONTENU DE LA PAGE ========== -->
+  <main id="contenu">
+    <!-- Titre de la page -->
+    <div class="conteneur tete-page">
+      <p class="etiquette">Parcours</p>
+      <h1 class="titre">Mon parcours<span class="point" aria-hidden="true"></span></h1>
+      <p class="chapo">
+        J'ai commencé par l'électronique avec un bac Systèmes Numériques. Aujourd'hui, j'apprends à développer
+        des applications en BTS SIO. Ensuite, je veux continuer en licence, en alternance.
+      </p>
+    </div>
+
+    <!-- ===== 1. Formations et expériences ===== -->
+    <section class="suite">
+      <div class="conteneur deux-colonnes">
+        <div>
+          <h2 class="etiquette">Formations</h2>
+          <div class="formation">
+            <h3>Licence 3 en alternance</h3>
+            <p class="formation__lieu">École pas encore choisie</p>
+            <ul class="lignes">
+              <li class="ligne">
+                <span class="ligne__date">2027</span>
+                <span class="ligne__texte">
+                  <strong>Mon objectif après le BTS</strong>
+                  <span class="ligne__detail">En développement web ou d'applications, puis un master</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div class="formation">
+            <h3>BTS SIO</h3>
+            <p class="formation__lieu">Lycée Voillaume, Aulnay-sous-Bois</p>
+            <ul class="lignes">
+              <li class="ligne">
+                <span class="ligne__date">2025-2027</span>
+                <span class="ligne__texte">
+                  <strong>Option SLAM, en 2e année</strong>
+                  <span class="ligne__detail">
+                    Développement d'applications, bases de données, cybersécurité et aide aux utilisateurs
+                  </span>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <div class="formation">
+            <h3>Baccalauréat</h3>
+            <p class="formation__lieu">Lycée Voillaume, Aulnay-sous-Bois</p>
+            <ul class="lignes">
+              <li class="ligne">
+                <span class="ligne__date">2025</span>
+                <span class="ligne__texte">
+                  <strong>Systèmes Numériques</strong>
+                  <span class="ligne__detail">Électronique, réseau et maintenance</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+          <p class="petit-texte">
+            Langages vus en cours : HTML, CSS, PHP, SQL, C#, Python et UML (pour faire les schémas d'une appli
+            avant de la coder).
+          </p>
+        </div>
+        <div>
+          <h2 class="etiquette">Expériences</h2>
+          <ul class="experiences">
+            <li class="experience">
+              <p class="experience__titre"><strong>Stage chez Acromainville</strong><span class="experience__date">2025-2026</span></p>
+              <p class="experience__detail">
+                Dans cette association de protection des chats à Romainville, j'ai conçu la maquette du site
+                sur laquelle tout le groupe s'est appuyé, puis j'ai réalisé l'en-tête et la page d'accueil.
+              </p>
+            </li>
+            <li class="experience">
+              <p class="experience__titre">
+                <strong>Travail chez ISM LOGISTIK</strong><span class="experience__date">2023-2026</span>
+              </p>
+              <p class="experience__detail">
+                Activité professionnelle occasionnelle : montage et assemblage de mobilier de bureau et
+                d'habitat.
+              </p>
+            </li>
+            <li class="experience">
+              <p class="experience__titre">
+                <strong>Stages chez Ami-Mobile</strong><span class="experience__date">2024 et 2025</span>
+              </p>
+              <p class="experience__detail">
+                Réparation de matériel électronique, accueil des clients et gestion du stock. 4 semaines, puis
+                6 semaines.
+              </p>
+            </li>
+            <li class="experience">
+              <p class="experience__titre"><strong>Stage à la Fnac</strong><span class="experience__date">2024</span></p>
+              <p class="experience__detail">Vente, conseil aux clients, gestion du stock et mise en rayon. 4 semaines.</p>
+            </li>
+          </ul>
+          <p class="petit-texte">
+            <a href="projets/acromainville.html">Voir ce que j'ai fait pendant le stage chez Acromainville</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. Mon projet après le BTS, mes langues et mes intérêts ===== -->
+    <section>
+      <div class="conteneur deux-colonnes">
+        <div class="boite">
+          <h2 class="etiquette">Mon projet</h2>
+          <p>
+            Après le BTS, je veux faire une licence 3 en alternance dès la rentrée 2027, puis un master.
+            L'alternance me permet d'apprendre sur de vrais projets en entreprise tout en continuant mes
+            études. Je n'ai pas encore choisi mon école.
+          </p>
+          <a class="bouton" href="index.html#contact">
+            Me contacter
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="boite">
+          <h2 class="etiquette">À côté</h2>
+          <h3 class="boite__titre">Langues</h3>
+          <p>Français, anglais et arabe.</p>
+          <h3 class="boite__titre">Ce qui m'intéresse</h3>
+          <ul class="liste-carres">
+            <li>Le développement web</li>
+            <li>La réparation et la maintenance de matériel</li>
+            <li>La création de vidéos et le design</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== BAS DE PAGE ========== -->
+  <!-- C'est aussi le même code sur toutes les pages -->
+  <footer class="pied">
+    <div class="pied__barre">
+      <p>© 2026 Hamou Djelloul · BTS SIO option SLAM · lycée Voillaume, Aulnay-sous-Bois</p>
+      <ul>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="cv.html">CV</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+
+        <!-- Logos LinkedIn et GitHub : des dessins SVG, de la même couleur que le texte du bas de page -->
+        <li class="pied__reseaux">
+          <a class="pied__reseau" href="https://www.linkedin.com/in/hamou-djelloul-sio" target="_blank" rel="noopener noreferrer" title="Mon profil LinkedIn" aria-label="Mon profil LinkedIn (ouvre un nouvel onglet)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a class="pied__reseau" href="https://github.com/hamou-djelloul" target="_blank" rel="noopener noreferrer" title="Mon GitHub" aria-label="Mon profil GitHub (ouvre un nouvel onglet)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
