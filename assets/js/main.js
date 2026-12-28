@@ -1,0 +1,283 @@
+/* =====================================================================
+   PORTFOLIO DE HAMOU DJELLOUL : LES INTERACTIONS
+
+   Ce fichier gère tout ce qui réagit quand on clique sur le site.
+   Il est chargé sur toutes les pages. Chaque fonction cherche d'abord
+   les éléments dont elle a besoin : s'ils ne sont pas sur la page,
+   elle ne fait rien.
+
+   Sommaire
+     1. activerMenu()          le menu sur téléphone
+     2. activerFiltres()       les boutons de filtre (projets et veille)
+     3. activerTableauE5()     le clic sur C1 à C6 dans le tableau E5
+     4. activerVisionneuse()   les captures d'écran en grand
+     5. activerCopieEmail()    le bouton « Copier » à côté de l'e-mail
+
+   Mots utiles
+     querySelector      trouve le premier élément qui correspond
+     querySelectorAll   trouve tous les éléments qui correspondent
+     addEventListener   lance une fonction quand il se passe quelque chose
+     data-...           une info rangée dans une balise HTML, lue ici
+     aria-...           une info pour les lecteurs d'écran (accessibilité)
+   ===================================================================== */
+
+"use strict";
+
+// On lance toutes les fonctions. La balise <script> a l'attribut "defer",
+// donc la page est déjà entièrement chargée quand on arrive ici.
+activerMenu();
+activerFiltres();
+activerTableauE5();
+activerVisionneuse();
+activerCopieEmail();
+
+
+/* ---------- 1. Le menu sur téléphone ----------
+   Sur petit écran, le menu est caché. Le bouton « Menu » ajoute ou
+   enlève la classe "est-ouvert", et c'est le CSS qui affiche le menu. */
+function activerMenu() {
+  const bouton = document.querySelector(".bouton-menu");
+  const menu = document.querySelector(".menu");
+  if (!bouton || !menu) return;
+
+  // Un clic ouvre le menu, un autre le ferme
+  bouton.addEventListener("click", function () {
+    const estOuvert = menu.classList.toggle("est-ouvert");
+    bouton.setAttribute("aria-expanded", estOuvert);
+  });
+
+  // La touche Échap ferme aussi le menu
+  document.addEventListener("keydown", function (evenement) {
+    if (evenement.key === "Escape" && menu.classList.contains("est-ouvert")) {
+      menu.classList.remove("est-ouvert");
+      bouton.setAttribute("aria-expanded", "false");
+      bouton.focus();
+    }
+  });
+}
+
+
+/* ---------- 2. Les filtres (pages Projets et Veille) ----------
+   Dans le HTML :
+     - la barre de boutons a   data-filtres="projets"
+     - chaque bouton a         data-filtre="stage"
+     - chaque carte a          data-groupe="projets" et data-valeur="stage"
+   Un clic sur un bouton cache les cartes qui n'ont pas la même valeur.
+
+   Le filtre choisi est gardé dans l'onglet (sessionStorage). On le remet quand
+   le visiteur revient sur la page, avec « Retour » ou depuis la fiche d'un
+   projet. S'il arrive par le menu d'une autre page, il voit tout. */
+function activerFiltres() {
+  const navigation = performance.getEntriesByType("navigation")[0];
+  const estDeRetour = (navigation && navigation.type === "back_forward")
+    || document.referrer.includes("/projets/");
+
+  document.querySelectorAll("[data-filtres]").forEach(function (barre) {
+    const groupe = barre.dataset.filtres;
+    const boutons = barre.querySelectorAll("[data-filtre]");
+    const cartes = document.querySelectorAll(`[data-groupe="${groupe}"]`);
+    const annonce = document.querySelector(`[data-annonce="${groupe}"]`);
+
+    // Dit si une carte correspond au filtre choisi
+    function correspond(carte, filtre) {
+      return filtre === "tous" || carte.dataset.valeur.split(" ").includes(filtre);
+    }
+
+    // Nombre de cartes qui correspondent à un filtre
+    function compter(filtre) {
+      return Array.from(cartes).filter((carte) => correspond(carte, filtre)).length;
+    }
+
+    function choisir(bouton) {
+      const filtre = bouton.dataset.filtre;
+      const nombre = compter(filtre);
+
+      // Seul le bouton choisi passe en orange
+      boutons.forEach((autre) => autre.setAttribute("aria-pressed", autre === bouton));
+
+      // On affiche ou on cache chaque carte
+      cartes.forEach(function (carte) {
+        carte.hidden = !correspond(carte, filtre);
+      });
+
+      // Phrase lue à voix haute par les lecteurs d'écran
+      annonce.textContent = nombre + (nombre > 1 ? " éléments affichés" : " élément affiché");
+    }
+
+    boutons.forEach(function (bouton) {
+      // Écrit le nombre de cartes à côté du nom du filtre
+      bouton.querySelector(".filtre__nombre").textContent = compter(bouton.dataset.filtre);
+
+      bouton.addEventListener("click", function () {
+        choisir(bouton);
+        garderFiltre(groupe, bouton.dataset.filtre);
+      });
+    });
+
+    // Le visiteur revient : on remet son filtre
+    if (estDeRetour) {
+      const ancien = Array.from(boutons).find((bouton) => bouton.dataset.filtre === lireFiltre(groupe));
+      if (ancien) choisir(ancien);
+    }
+  });
+}
+
+// Le « try » évite une erreur si le navigateur bloque la mémoire
+function garderFiltre(groupe, filtre) {
+  try {
+    sessionStorage.setItem("filtre-" + groupe, filtre);
+  } catch (erreur) {
+    // le filtre marche quand même, il est juste oublié en quittant la page
+  }
+}
+
+function lireFiltre(groupe) {
+  try {
+    return sessionStorage.getItem("filtre-" + groupe);
+  } catch (erreur) {
+    return null;
+  }
+}
+
+
+/* ---------- 3. Le tableau E5 ----------
+   Un clic sur C1 à C6 fait ressortir les réalisations qui montrent cette
+   compétence : les autres lignes deviennent pâles (classe "est-pale").
+   Un deuxième clic sur le même bouton remet tout le tableau normal. */
+function activerTableauE5() {
+  const tableau = document.querySelector("table.tableau-e5");
+  if (!tableau) return;
+
+  const boutons = tableau.querySelectorAll("thead button[data-competence]");
+  const lignes = tableau.querySelectorAll("tbody tr[data-ligne]");
+
+  boutons.forEach(function (bouton) {
+    bouton.addEventListener("click", function () {
+      const dejaActif = bouton.getAttribute("aria-pressed") === "true";
+      const numero = bouton.dataset.competence;
+
+      // On éteint tous les boutons, puis on allume celui du clic
+      boutons.forEach((autre) => autre.setAttribute("aria-pressed", "false"));
+      if (!dejaActif) bouton.setAttribute("aria-pressed", "true");
+
+      // Une ligne pâlit si elle n'a pas de coche dans la colonne choisie
+      lignes.forEach(function (ligne) {
+        const aLaCompetence = ligne.querySelector(`.oui[data-competence="${numero}"]`) !== null;
+        ligne.classList.toggle("est-pale", !dejaActif && !aLaCompetence);
+      });
+    });
+  });
+}
+
+
+/* ---------- 4. La visionneuse d'images (pages des projets) ----------
+   Un clic sur une capture l'ouvre en grand par-dessus la page.
+   On passe d'une image à l'autre avec les boutons, les flèches du clavier
+   ou en glissant le doigt. Échap, la croix ou un clic à côté de l'image
+   ferment tout. */
+function activerVisionneuse() {
+  const fenetre = document.querySelector(".visionneuse");
+  if (!fenetre) return;
+
+  const grandeImage = fenetre.querySelector("img");
+  const legende = fenetre.querySelector("figcaption");
+  const captures = Array.from(document.querySelectorAll("[data-galerie] a.capture"));
+  let position = 0; // numéro de l'image affichée (la première est la 0)
+
+  function afficher(numero) {
+    // Le « % » fait revenir à la première image après la dernière, et inversement
+    position = (numero + captures.length) % captures.length;
+    const capture = captures[position];
+    // Une capture peut avoir une image claire et une sombre : on prend celle qui est affichée
+    const images = Array.from(capture.querySelectorAll("img"));
+    const image = images.find((img) => img.offsetParent !== null) || images[0];
+    grandeImage.src = image.getAttribute("src");
+    grandeImage.alt = image.alt;
+    legende.textContent = `${capture.dataset.legende}  (${position + 1} / ${captures.length})`;
+  }
+
+  captures.forEach(function (capture, numero) {
+    capture.addEventListener("click", function (evenement) {
+      evenement.preventDefault(); // sinon le lien ouvrirait l'image seule
+      afficher(numero);
+      fenetre.showModal();
+    });
+  });
+
+  // Les trois boutons sous l'image
+  const boutonPrecedente = fenetre.querySelector("[data-precedente]");
+  const boutonSuivante = fenetre.querySelector("[data-suivante]");
+  boutonPrecedente.addEventListener("click", () => afficher(position - 1));
+  boutonSuivante.addEventListener("click", () => afficher(position + 1));
+  fenetre.querySelector("[data-fermer]").addEventListener("click", () => fenetre.close());
+
+  // Les flèches gauche et droite du clavier
+  fenetre.addEventListener("keydown", function (evenement) {
+    if (evenement.key === "ArrowLeft") afficher(position - 1);
+    if (evenement.key === "ArrowRight") afficher(position + 1);
+  });
+
+  // Avec une seule image, les flèches ne servent à rien
+  if (captures.length < 2) {
+    boutonPrecedente.hidden = true;
+    boutonSuivante.hidden = true;
+  }
+
+  // Sur téléphone, on glisse le doigt : vers la gauche pour l'image suivante,
+  // vers la droite pour la précédente
+  const DISTANCE_MINIMUM = 50; // en pixels, pour ne pas confondre avec un simple appui
+  let depart = null;           // endroit où le doigt s'est posé
+
+  fenetre.addEventListener("touchstart", function (evenement) {
+    // Avec deux doigts, ou une image déjà agrandie, le visiteur est en train de zoomer
+    const zoom = evenement.touches.length > 1 || (window.visualViewport && window.visualViewport.scale > 1.05);
+    depart = zoom ? null : evenement.touches[0];
+  }, { passive: true });
+
+  fenetre.addEventListener("touchend", function (evenement) {
+    if (!depart) return;
+    const arrivee = evenement.changedTouches[0];
+    const deCote = arrivee.clientX - depart.clientX;
+    const enHauteur = arrivee.clientY - depart.clientY;
+    depart = null;
+
+    // Le mouvement doit être assez long, et plus sur le côté que vers le haut ou le bas
+    if (Math.abs(deCote) < DISTANCE_MINIMUM || Math.abs(deCote) < Math.abs(enHauteur) * 1.5) return;
+    afficher(deCote < 0 ? position + 1 : position - 1);
+  });
+
+  // Un clic sur le fond sombre, à côté de l'image
+  fenetre.addEventListener("click", function (evenement) {
+    if (evenement.target === fenetre) fenetre.close();
+  });
+}
+
+
+/* ---------- 5. Copier l'adresse e-mail ----------
+   L'adresse à copier est dans l'attribut data-copier du bouton. */
+function activerCopieEmail() {
+  document.querySelectorAll("[data-copier]").forEach(function (bouton) {
+    const adresse = bouton.dataset.copier;
+    const texteNormal = bouton.textContent;
+
+    // Affiche « Copié ! » pendant 1,6 seconde (1600 millisecondes)
+    function confirmer() {
+      bouton.textContent = "Copié !";
+      setTimeout(() => { bouton.textContent = texteNormal; }, 1600);
+    }
+
+    // Si le navigateur refuse, on montre l'adresse pour la copier à la main
+    function copierALaMain() {
+      window.prompt("Adresse à copier :", adresse);
+    }
+
+    bouton.addEventListener("click", function () {
+      // La copie automatique marche seulement sur un site sécurisé (https)
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(adresse).then(confirmer, copierALaMain);
+      } else {
+        copierALaMain();
+      }
+    });
+  });
+}
