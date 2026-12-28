@@ -22,9 +22,17 @@
 
 
 /* ---------- 2. Bloc de contact ----------
-   Le grand carré orange avec l'enveloppe, puis le texte et les boutons. */
+   Sous les deux colonnes : le grand carré orange et le texte à gauche, le formulaire à droite. */
 
 .encart {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.encart__annonce {
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 1.3rem;
@@ -53,7 +61,74 @@
   border-bottom: 3px solid var(--accent);
 }
 
-.encart .boutons { margin-bottom: 0; }
+.formulaire {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem 1rem;
+}
+
+.formulaire > * {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.formulaire > .formulaire__ligne { grid-column: span 1; }
+.formulaire > .formulaire__ligne--large { grid-column: 1 / -1; }
+
+.formulaire label {
+  display: block;
+  margin-bottom: .3rem;
+  font: 800 .92rem/1.2 var(--titre);
+}
+
+/* 16 pixels au minimum, sinon l'iPhone zoome quand on touche un champ */
+.champ {
+  display: block;
+  width: 100%;
+  padding: .7rem .8rem;
+  border: 2px solid var(--contour);
+  border-radius: 0;
+  background: var(--carte);
+  color: var(--encre);
+  font: 400 1rem/1.5 var(--texte);
+  transition: border-color .2s ease;
+}
+
+.champ:focus {
+  border-color: var(--accent);
+  outline: 3px solid var(--accent-pale);
+  outline-offset: 0;
+}
+
+textarea.champ {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+/* pendant l'envoi, le bouton ne répond plus */
+.formulaire .bouton[aria-disabled="true"] {
+  opacity: .6;
+  cursor: progress;
+}
+
+/* le message d'erreur, seulement quand il y en a un */
+.formulaire__etat {
+  padding: .7rem .9rem;
+  border-left: 5px solid var(--accent);
+  background: var(--carte);
+  font-weight: 600;
+}
+
+.formulaire__etat:empty { display: none; }
+
+.formulaire--merci {
+  justify-items: start;
+  padding: 1.3rem 1.4rem;
+  border: 1.5px solid var(--trait);
+  border-left: 5px solid var(--accent);
+  background: var(--carte);
+  overflow-wrap: anywhere;
+}
 
 
 /* ---------- 3. Encadré « Ma veille » ---------- */
@@ -68,7 +143,26 @@
 .boite--veille .bouton { margin-top: .3rem; }
 
 
-/* ---------- 4. Écrans plus petits ---------- */
+/* ---------- 4. Encadré du mini-jeu ---------- */
+
+.boite--jeu {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.boite--jeu img {
+  width: 92px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.boite--jeu .etiquette { margin-bottom: .6rem; }
+.boite--jeu p { margin: 0; }
+
+
+/* ---------- 5. Écrans plus petits ---------- */
 
 /* une seule colonne ; « display: contents » laisse profil.css choisir l'ordre des blocs */
 @media screen and (max-width: 980px) {
@@ -83,11 +177,25 @@
     display: contents;
   }
 
+  .encart {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+
   .boite--veille { grid-template-columns: 1fr; }
 }
 
 /* téléphone : le grand carré orange disparaît */
 @media screen and (max-width: 760px) {
-  .encart { grid-template-columns: 1fr; }
+  .encart__annonce { grid-template-columns: 1fr; }
   .encart__carre { display: none; }
+  .formulaire > .formulaire__ligne { grid-column: 1 / -1; }
+
+  .boite--jeu {
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+  }
+
+  .boite--jeu img { width: 72px; }
+  .boite--jeu .bouton { grid-column: 1 / -1; }
 }

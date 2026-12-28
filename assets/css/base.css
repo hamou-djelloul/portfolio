@@ -7,13 +7,14 @@
    Le reste est rangé dans un fichier par sujet :
 
      profil.css           photo, nom, langages, formations, expériences
-     accueil.css          ce qui est propre à la page d'accueil
+     accueil.css          la page d'accueil et le formulaire de contact
      cartes-projets.css   les cartes de projets
      page-projet.css      la page de détail d'un projet
      tableau-e5.css       le tableau E5
      veille.css           la page Veille
      certifications.css   la page Certifications
      cv.css               le CV, à l'écran et imprimé
+     jeu.css              le mini-jeu contre Robotnik
      robotnik.css         l'assistant Robotnik, son bouton et sa fenêtre
      animations.css       les lueurs, le curseur et tout ce qui bouge
      mode-sombre.css      les couleurs quand on clique sur la lune
@@ -398,6 +399,15 @@ section { padding-block: clamp(2rem, 5vw, 3.5rem); }
   margin: 0 0 1rem;
   font: 900 clamp(2.4rem, 6vw, 4rem)/1 var(--titre);
   letter-spacing: -.035em;
+}
+
+/* Quand on sélectionne un grand titre pour le copier. Ses lignes sont très serrées,
+   donc le fond bleu du navigateur cachait le bas de la ligne du dessus. À la place,
+   les lettres prennent la couleur du site. */
+:is(.nom, .titre)::selection,
+:is(.nom, .titre) span::selection {
+  background: transparent;
+  color: var(--accent);
 }
 
 .tete-page { padding-top: clamp(2rem, 5vw, 3.5rem); }

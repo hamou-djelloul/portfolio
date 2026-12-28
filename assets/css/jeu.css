@@ -1,0 +1,159 @@
+/* =====================================================================
+   LE MINI-JEU CONTRE ROBOTNIK (jeu.html)
+
+   Ce qui bouge est dessiné par assets/js/jeu.js. Ici, il y a seulement le
+   cadre du jeu et le panneau « Jouer » posé par-dessus.
+
+   Sommaire
+     1. Le cadre du jeu       3. Pendant une partie
+     2. Le panneau            4. Téléphone
+   ===================================================================== */
+
+
+/* ---------- 1. Le cadre du jeu ---------- */
+
+/* le même cadre en pointillés que ma photo ; sa largeur suit la hauteur de l'écran,
+   pour que tout le jeu soit visible sans défiler */
+.jeu__cadre {
+  position: relative;
+  max-width: calc((100svh - 130px) * 1.714 + 24px);
+  margin-inline: auto;
+  padding: 10px;
+  border: 2px dashed var(--contour);
+}
+
+.jeu .poignee {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+}
+
+/* hg = haut gauche, hd = haut droite, bg = bas gauche, bd = bas droite */
+.jeu .poignee--hg {
+  top: -10px;
+  left: -10px;
+}
+
+.jeu .poignee--hd {
+  top: -10px;
+  right: -10px;
+}
+
+.jeu .poignee--bg {
+  bottom: -10px;
+  left: -10px;
+}
+
+.jeu .poignee--bd {
+  right: -10px;
+  bottom: -10px;
+  border: 2px solid var(--accent);
+  background: var(--carte);
+}
+
+.jeu__scene {
+  position: relative;
+  aspect-ratio: 960 / 560;
+  overflow: hidden;
+  background: var(--carte);
+}
+
+.jeu__toile {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.jeu__toile:focus { outline: 0; }
+
+.jeu__pause {
+  position: absolute;
+  top: .7rem;
+  right: .7rem;
+  padding: .55rem .8rem;
+  border: 2px solid var(--contour);
+  background: var(--carte);
+  color: var(--encre);
+  font: 800 .88rem/1 var(--titre);
+  cursor: pointer;
+}
+
+.jeu__pause:hover { background: var(--accent-pale); }
+
+.jeu__aide { margin: 1rem 0 0; }
+
+
+/* ---------- 2. Le panneau ----------
+   Il s'affiche au début, pendant une pause et à la fin. */
+
+.jeu__panneau {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* un voile de la couleur du fond, pour bien lire le texte par-dessus le jeu */
+.jeu__panneau::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fond);
+  opacity: .92;
+}
+
+.jeu__panneau > * { position: relative; }
+
+.jeu__titre {
+  margin: 0 0 .6rem;
+  font: 900 clamp(2rem, 5vw, 3.2rem)/1 var(--titre);
+  letter-spacing: -.03em;
+}
+
+.jeu__texte {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 1.06rem;
+}
+
+.jeu__panneau .boutons { justify-content: center; }
+.jeu__record { margin: 0; }
+
+.jeu .bouton:disabled {
+  opacity: .6;
+  transform: none;
+}
+
+
+/* ---------- 3. Pendant une partie ----------
+   jeu.js met la classe "jeu-en-cours" sur la page. La barre remplace alors
+   la souris, et rien ne passe devant le jeu. */
+
+.jeu-en-cours .jeu__scene {
+  cursor: none;
+  touch-action: none;
+}
+
+.jeu-en-cours .viseur.est-visible { opacity: 0; }
+.jeu-en-cours .robotnik__bouton { visibility: hidden; }
+
+
+/* ---------- 4. Téléphone ----------
+   Le jeu devient plus haut que large, et il tient sur l'écran. */
+
+@media screen and (max-width: 680px) {
+  .jeu__cadre { max-width: calc((100svh - 150px) * .7 + 24px); }
+
+  .jeu__scene { aspect-ratio: 420 / 600; }
+  .jeu__panneau .bouton { padding: .8rem 1rem; }
+}
+
+/* téléphone tenu à l'horizontale */
+@media screen and (max-height: 480px) and (orientation: landscape) {
+  .jeu__texte { font-size: .95rem; }
+  .jeu__panneau .boutons { margin-block: .6rem; }
+}

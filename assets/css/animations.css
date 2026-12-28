@@ -279,7 +279,7 @@
     cursor: url("../img/curseurs/fleche-clic-sombre.svg") 8 7, pointer !important;
   }
 
-  input { cursor: text; }
+  input, textarea { cursor: text; }
 }
 
 /* Le viseur : un petit carré qui suit la souris. Ce sont en fait quatre carrés

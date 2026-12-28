@@ -3,7 +3,7 @@
 
    Sommaire
      1. Haut de la page : titre, boutons et infos pratiques
-     2. Captures d'écran
+     2. Vidéo et captures d'écran
      3. Explications et compétences
      4. Projet précédent et projet suivant
      5. Visionneuse (une capture ouverte en grand)
@@ -54,8 +54,56 @@
 }
 
 
-/* ---------- 2. Captures d'écran ----------
-   Une grande image, puis les autres en petit dessous. */
+/* ---------- 2. Vidéo et captures d'écran ----------
+   La vidéo d'abord, dans le même cadre en pointillés que ma photo. Ensuite une
+   grande image, puis les autres en petit dessous. */
+
+.video { margin: 0 0 1.6rem; }
+
+.video__cadre {
+  position: relative;
+  padding: 10px;
+  border: 2px dashed var(--contour);
+}
+
+.video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--fond);
+}
+
+.video .poignees i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+}
+
+.video .poignees i:nth-child(1) {
+  top: -9px;
+  left: -9px;
+}
+
+.video .poignees i:nth-child(2) {
+  top: -9px;
+  right: -9px;
+}
+
+.video .poignees i:nth-child(3) {
+  bottom: -9px;
+  left: -9px;
+}
+
+.video .poignees i:nth-child(4) {
+  right: -9px;
+  bottom: -9px;
+  border: 2px solid var(--accent);
+  background: #fff;
+}
+
+.video figcaption { margin-top: .8rem; }
 
 .galerie {
   display: grid;
@@ -80,6 +128,9 @@
 }
 
 .galerie > .capture img { aspect-ratio: 2 / 1; }
+
+/* la capture du mini-jeu est cadrée plus bas, pour voir les lettres */
+.galerie > .capture--jeu img { object-position: 50% 78%; }
 
 .capture__legende {
   display: block;
@@ -276,6 +327,6 @@
 }
 
 @media print {
-  .visionneuse { display: none !important; }
+  .visionneuse, .video { display: none !important; }
   .projet-cote { position: static; }
 }
