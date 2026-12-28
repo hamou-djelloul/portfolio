@@ -1,0 +1,162 @@
+/* =====================================================================
+   TABLEAU DE SYNTHÈSE E5 (e5.html)
+   ===================================================================== */
+
+
+/* ---------- 1. Le tableau ---------- */
+
+/* si l'écran est trop petit, le tableau défile dans son cadre */
+.tableau-defile {
+  overflow-x: auto;
+  margin-bottom: 1.2rem;
+  border: 2px solid var(--contour);
+  background: var(--carte);
+}
+
+table.tableau-e5 {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: .93rem;
+}
+
+.tableau-e5 th, .tableau-e5 td {
+  padding: .65rem .75rem;
+  border-bottom: 1px solid var(--trait);
+  text-align: left;
+  vertical-align: middle;
+}
+
+/* ligne du haut, avec les boutons C1 à C6 */
+.tableau-e5 thead th {
+  background: var(--bloc);
+  color: #fff;
+  font: 800 .82rem/1.25 var(--titre);
+}
+
+.tableau-e5 thead .competence {
+  border-color: #fff;
+  color: #fff;
+}
+
+.tableau-e5 thead .competence:hover { background: rgba(255, 255, 255, .15); }
+
+.tableau-e5 thead .competence[aria-pressed="true"] {
+  border-color: var(--accent-fort);
+  background: var(--accent-fort);
+}
+
+/* une case : coche orange (oui) ou point gris (non) */
+.tableau-e5 .case {
+  width: 3.6rem;
+  text-align: center;
+}
+
+.tableau-e5 tbody th { font-weight: 700; }
+
+.tableau-e5 .oui {
+  display: inline-grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 900;
+  cursor: help;
+}
+
+.tableau-e5 .non { color: #b3ab9e; }
+
+/* ligne mise en retrait quand elle n'a pas la compétence choisie */
+.tableau-e5 tr.est-pale { opacity: .28; }
+
+/* ligne du total */
+.tableau-e5 .total th, .tableau-e5 .total td {
+  background: #ebe5db;
+  font-weight: 800;
+}
+
+/* titre de groupe, comme dans le fichier Excel officiel */
+.tableau-e5 .groupe th {
+  padding-block: .55rem;
+  border-bottom: 1.5px solid var(--contour);
+  background: var(--fond);
+  box-shadow: inset 5px 0 0 var(--accent);
+  color: var(--encre);
+  font: 800 .76rem/1.25 var(--titre);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.tableau-e5 tbody tr[data-ligne] th { font-weight: 600; }
+.tableau-e5 tbody tr[data-ligne] th a { font-weight: 700; }
+
+
+/* ---------- 2. Les compétences en détail ----------
+   Des blocs qu'on ouvre et qu'on ferme (balises details et summary). */
+
+.referentiel {
+  display: grid;
+  gap: .8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.referentiel__bloc {
+  border: 1.5px solid var(--trait);
+  background: var(--carte);
+}
+
+.referentiel__bloc summary {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .9rem 1rem;
+  font-family: var(--titre);
+  cursor: pointer;
+}
+
+.referentiel__bloc[open] summary { border-bottom: 1.5px solid var(--trait); }
+.referentiel__texte { padding: .9rem 1.1rem .3rem; }
+
+.referentiel__texte h3 {
+  margin: .3rem 0 .5rem;
+  color: var(--accent-texte);
+  font-size: .85rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+
+/* ---------- 3. Téléphone ---------- */
+
+@media screen and (max-width: 760px) {
+  /* tableau E5 : on cache la colonne « Période » pour tout voir sans défiler */
+  table.tableau-e5 {
+    min-width: 0;
+    font-size: .86rem;
+  }
+
+  .tableau-e5 tr > :nth-child(2) { display: none; }
+
+  .tableau-e5 th, .tableau-e5 td {
+    padding: .55rem .3rem;
+  }
+
+  .tableau-e5 tbody th, .tableau-e5 thead th:first-child {
+    padding-left: .6rem;
+  }
+
+  .tableau-e5 .case { width: auto; }
+
+  .tableau-e5 .oui {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .tableau-e5 thead .competence {
+    padding: .2rem .28rem;
+    font-size: .68rem;
+  }
+}

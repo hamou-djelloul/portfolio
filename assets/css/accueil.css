@@ -1,0 +1,93 @@
+/* =====================================================================
+   PAGE D'ACCUEIL (index.html)
+   Seulement ce qui est propre à l'accueil : le reste vient de base.css,
+   profil.css et cartes-projets.css.
+   ===================================================================== */
+
+
+/* ---------- 1. Présentation sur deux colonnes ---------- */
+
+/* la flèche de souris arrive de la droite : sur téléphone, elle ne doit pas faire défiler la page de côté */
+.fiche {
+  padding-top: clamp(2.2rem, 5vw, 3.8rem);
+  overflow-x: clip;
+}
+
+.fiche__grille {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+
+/* ---------- 2. Bloc de contact ----------
+   Le grand carré orange avec l'enveloppe, puis le texte et les boutons. */
+
+.encart {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.3rem;
+  align-items: start;
+}
+
+.encart__carre {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  aspect-ratio: 1;
+  background: var(--accent);
+  color: #fff;
+}
+
+.encart__carre svg {
+  width: 54px;
+  height: 54px;
+}
+
+.encart__texte .etiquette { margin-bottom: .6rem; }
+
+.encart__texte p {
+  margin: 0;
+  padding-bottom: .8rem;
+  border-bottom: 3px solid var(--accent);
+}
+
+.encart .boutons { margin-bottom: 0; }
+
+
+/* ---------- 3. Encadré « Ma veille » ---------- */
+
+.boite--veille {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.boite--veille .bouton { margin-top: .3rem; }
+
+
+/* ---------- 4. Écrans plus petits ---------- */
+
+/* une seule colonne ; « display: contents » laisse profil.css choisir l'ordre des blocs */
+@media screen and (max-width: 980px) {
+  .fiche__grille {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .fiche__gauche, .fiche__droite {
+    display: contents;
+  }
+
+  .boite--veille { grid-template-columns: 1fr; }
+}
+
+/* téléphone : le grand carré orange disparaît */
+@media screen and (max-width: 760px) {
+  .encart { grid-template-columns: 1fr; }
+  .encart__carre { display: none; }
+}

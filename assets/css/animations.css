@@ -1,0 +1,329 @@
+/* =====================================================================
+   LES ANIMATIONS
+
+   Tout ce qui bouge ou s'éclaire pour rendre la visite agréable. Ce
+   fichier est chargé sur toutes les pages, avec media="screen" : il ne
+   change donc rien à l'impression ni aux PDF du CV.
+
+   Certaines parties ont besoin de la souris ou du défilement. Elles sont
+   préparées par assets/js/animations.js.
+
+   Un visiteur peut demander moins d'animations dans les réglages de son
+   appareil. Les mouvements sont donc rangés dans des blocs
+   « prefers-reduced-motion: no-preference », que son navigateur ignore.
+   Il garde les lueurs (immobiles), le curseur et les couleurs.
+
+   Sommaire
+     1. Les lueurs derrière la page     5. L'arrivée des blocs
+     2. La lumière dans les cartes      6. D'une page à l'autre
+     3. Les projets et les boutons      7. Du soleil à la lune
+     4. Les petits détails              8. Le curseur
+   ===================================================================== */
+
+
+/* ---------- 1. Les lueurs derrière la page ----------
+   Deux grandes taches de couleur très douces se promènent derrière le
+   texte, et une troisième suit la souris. Leurs couleurs (--lueur-1…) sont
+   dans base.css et mode-sombre.css. */
+
+.lueurs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;           /* derrière tout le reste */
+  overflow: hidden;
+  pointer-events: none;  /* on clique à travers */
+}
+
+.lueur {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+}
+
+.lueur--1 {
+  top: -24vmax;
+  left: -18vmax;
+  background: radial-gradient(closest-side, var(--lueur-1), transparent);
+}
+
+.lueur--2 {
+  right: -20vmax;
+  bottom: -26vmax;
+  background: radial-gradient(closest-side, var(--lueur-2), transparent);
+}
+
+/* celle de la souris, invisible tant que la souris n'a pas bougé */
+.lueur--souris {
+  top: -260px;
+  left: -260px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(closest-side, var(--lueur-souris), transparent);
+  opacity: 0;
+  transition: transform .7s cubic-bezier(.2, .8, .2, 1), opacity .6s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lueur--1 { animation: promenade-1 22s ease-in-out infinite alternate; }
+  .lueur--2 { animation: promenade-2 27s ease-in-out infinite alternate; }
+
+  @keyframes promenade-1 {
+    33% { transform: translate(38vw, 12vh) scale(1.12); }
+    66% { transform: translate(14vw, 52vh) scale(.92); }
+    100% { transform: translate(58vw, 34vh) scale(1.08); }
+  }
+
+  @keyframes promenade-2 {
+    33% { transform: translate(-30vw, -22vh) scale(.94); }
+    66% { transform: translate(-54vw, 4vh) scale(1.12); }
+    100% { transform: translate(-20vw, -48vh) scale(1); }
+  }
+}
+
+
+/* ---------- 2. La lumière dans les cartes ----------
+   animations.js ajoute la classe "eclairee" et donne la place de la souris
+   dans la carte (--x et --y). */
+
+.eclairee {
+  position: relative;
+  isolation: isolate;  /* la lumière passe sur le fond de la carte, mais sous le texte */
+}
+
+.eclairee::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(340px circle at var(--x, 50%) var(--y, 0%), var(--lueur-carte), transparent);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.eclairee:hover::before { opacity: 1; }
+
+
+/* ---------- 3. Les projets et les boutons ---------- */
+
+/* une ombre colorée sous la carte survolée, qui passe devant sa voisine */
+.projet:hover, .projet:focus-within {
+  z-index: 2;
+  box-shadow: 0 26px 48px -22px var(--ombre-carte);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .projet {
+    transition: transform .45s cubic-bezier(.2, .9, .3, 1.25), border-color .3s ease, box-shadow .45s ease;
+  }
+
+  /* la carte grossit, et son image encore un peu plus */
+  .projet:hover, .projet:focus-within { transform: translateY(-6px) scale(1.03); }
+  .projet:hover .projet__image img { transform: scale(1.1); }
+
+  .capture { overflow: hidden; }
+  .capture img { transition: transform .6s ease; }
+  .capture:hover img { transform: scale(1.05); }
+
+  .projets-voisins a { transition: border-color .2s ease, transform .3s ease; }
+  .projets-voisins a:hover { transform: translateX(-5px); }
+  .projets-voisins .suivant:hover { transform: translateX(5px); }
+
+  /* un reflet traverse le bouton, et il s'enfonce un peu quand on clique */
+  .bouton {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bouton::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent);
+    transform: translateX(-130%) skewX(-18deg);
+  }
+
+  .bouton:hover::after {
+    transform: translateX(330%) skewX(-18deg);
+    transition: transform .7s ease;
+  }
+
+  .bouton:hover svg { animation: petit-saut .45s ease; }
+  .bouton:active, .filtre:active { transform: scale(.96); }
+
+  @keyframes petit-saut {
+    40% { transform: translateY(-4px); }
+    70% { transform: translateY(1px); }
+  }
+}
+
+
+/* ---------- 4. Les petits détails ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* le carré à la fin de mon nom et des titres saute de temps en temps */
+  .nom .point, .titre .point { animation: carre 5s ease-in-out 1.5s infinite; }
+
+  @keyframes carre {
+    0%, 82%, 100% { transform: none; }
+    88% { transform: translateY(-.16em) rotate(45deg); }
+    94% { transform: translateY(0) rotate(90deg) scale(1.15, .85); }
+  }
+
+  /* les logos des langages rebondissent */
+  .tuile:hover .tuile__icone { animation: rebond .55s ease; }
+
+  @keyframes rebond {
+    30% { transform: translateY(-9px) rotate(-7deg) scale(1.08); }
+    60% { transform: translateY(1px) rotate(3deg); }
+    100% { transform: translateY(-4px) rotate(-4deg); }
+  }
+
+  /* les icônes des coordonnées se penchent */
+  .infos__icone { transition: transform .3s cubic-bezier(.2, .9, .3, 1.6); }
+  .infos li:hover .infos__icone { transform: rotate(-8deg) scale(1.12); }
+
+  /* Robotnik fait coucou trois fois, puis il laisse lire tranquille */
+  .robotnik__bouton .robotnik__photo { animation: coucou 6s ease-in-out 2s 3; }
+
+  @keyframes coucou {
+    0%, 78%, 100% { transform: none; }
+    83%, 93% { transform: rotate(-14deg) scale(1.08); }
+    88% { transform: rotate(12deg) scale(1.08); }
+  }
+}
+
+/* sur ordinateur, le trait du menu s'allonge sous le mot */
+@media (min-width: 981px) and (prefers-reduced-motion: no-preference) {
+  .menu a {
+    background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 3px no-repeat border-box;
+    transition: background-size .3s ease;
+  }
+
+  .menu a:hover {
+    border-bottom-color: transparent;
+    background-size: 100% 3px;
+  }
+
+  .menu a[aria-current="page"]:hover { border-bottom-color: var(--accent); }
+}
+
+
+/* ---------- 5. L'arrivée des blocs ----------
+   Le haut de la page arrive tout seul. Plus bas, animations.js cache les
+   blocs ("attend") et les montre quand on descend jusqu'à eux ("arrive"). */
+
+@media (prefers-reduced-motion: no-preference) {
+  .tete-page > *, .fiche .bloc { animation: arrivee .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .tete-page > :nth-child(2), .fiche .bloc:nth-child(2) { animation-delay: .1s; }
+  .tete-page > :nth-child(3), .fiche .bloc:nth-child(3) { animation-delay: .2s; }
+  .tete-page > :nth-child(n + 4), .fiche .bloc:nth-child(n + 4) { animation-delay: .3s; }
+
+  .attend.attend {
+    animation: none;
+    opacity: 0;
+  }
+
+  .arrive.arrive { animation: arrivee .7s cubic-bezier(.2, .8, .2, 1) var(--retard, 0s) backwards; }
+
+  @keyframes arrivee {
+    from {
+      opacity: 0;
+      transform: translateY(26px);
+    }
+  }
+}
+
+
+/* ---------- 6. D'une page à l'autre ----------
+   La page suivante apparaît en fondu, au lieu de remplacer l'autre d'un coup.
+   Un navigateur trop ancien change simplement de page comme avant. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+
+/* ---------- 7. Du soleil à la lune ----------
+   Les nouvelles couleurs s'étalent en cercle depuis le bouton cliqué.
+   theme.js donne la place du bouton (--cercle-x et --cercle-y). */
+
+.change-de-mode::view-transition-old(root) { animation: none; }
+
+.change-de-mode::view-transition-new(root) {
+  animation: cercle .6s ease-in-out;
+  mix-blend-mode: normal;
+}
+
+@keyframes cercle {
+  from { clip-path: circle(0 at var(--cercle-x) var(--cercle-y)); }
+  to { clip-path: circle(150vmax at var(--cercle-x) var(--cercle-y)); }
+}
+
+
+/* ---------- 8. Le curseur ----------
+   La flèche de ma photo remplace celle de l'ordinateur. Sur un endroit
+   cliquable, elle prend la couleur du site, avec trois petits traits. Les deux
+   nombres après l'image indiquent la pointe de la flèche. Si le navigateur ne
+   sait pas afficher ces images, il garde ses curseurs habituels. */
+
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: url("../img/curseurs/fleche.svg") 8 7, auto; }
+  html[data-theme="sombre"] { cursor: url("../img/curseurs/fleche-sombre.svg") 8 7, auto; }
+
+  /* « !important » passe avant les « cursor: pointer » des autres fichiers */
+  a, button, summary { cursor: url("../img/curseurs/fleche-clic.svg") 8 7, pointer !important; }
+
+  [data-theme="sombre"] :is(a, button, summary) {
+    cursor: url("../img/curseurs/fleche-clic-sombre.svg") 8 7, pointer !important;
+  }
+
+  input { cursor: text; }
+}
+
+/* Le viseur : un petit carré qui suit la souris. Ce sont en fait quatre carrés
+   l'un sur l'autre. Sur un endroit cliquable, ils s'écartent aux quatre coins et
+   dessinent un cadre de sélection, comme autour de ma photo. */
+.viseur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: 0;
+  height: 0;
+  border: 0 dashed var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.viseur.est-visible { opacity: 1; }
+.viseur.est-ouvert { border-width: 2px; }
+
+.viseur i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+}
+
+.viseur i:nth-child(1) {
+  top: -5px;
+  left: -5px;
+}
+
+.viseur i:nth-child(2) {
+  top: -5px;
+  right: -5px;
+}
+
+.viseur i:nth-child(3) {
+  bottom: -5px;
+  left: -5px;
+}
+
+.viseur i:nth-child(4) {
+  right: -5px;
+  bottom: -5px;
+}

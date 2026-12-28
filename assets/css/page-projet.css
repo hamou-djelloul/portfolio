@@ -1,0 +1,281 @@
+/* =====================================================================
+   PAGE DE DÉTAIL D'UN PROJET (dossier projets/)
+
+   Sommaire
+     1. Haut de la page : titre, boutons et infos pratiques
+     2. Captures d'écran
+     3. Explications et compétences
+     4. Projet précédent et projet suivant
+     5. Visionneuse (une capture ouverte en grand)
+     6. Écrans plus petits, animations et impression
+   ===================================================================== */
+
+
+/* ---------- 1. Haut de la page ---------- */
+
+/* « Projets / nom du projet », pour revenir en arrière */
+.fil-ariane {
+  margin-bottom: 1.2rem;
+  color: var(--gris);
+  font-size: .92rem;
+}
+
+.titre--projet { font-size: clamp(2rem, 4.6vw, 3.1rem); }
+
+.projet-tete {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 2.2rem;
+}
+
+.projet-infos {
+  padding: 1.3rem 1.4rem;
+  border: 1.5px solid var(--trait);
+  border-top: 5px solid var(--accent);
+  background: var(--carte);
+}
+
+/* étiquettes d'outils */
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outil {
+  padding: .25rem .55rem;
+  border: 1.5px solid var(--accent);
+  font: 700 .8rem/1.2 var(--titre);
+}
+
+
+/* ---------- 2. Captures d'écran ----------
+   Une grande image, puis les autres en petit dessous. */
+
+.galerie {
+  display: grid;
+  gap: 1rem;
+}
+
+.capture {
+  position: relative;
+  display: block;
+  border: 1.5px solid var(--trait);
+  background: var(--carte);
+  color: var(--encre);
+  text-decoration: none;
+  transition: border-color .2s ease, transform .2s ease;
+}
+
+.capture img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.galerie > .capture img { aspect-ratio: 2 / 1; }
+
+.capture__legende {
+  display: block;
+  padding: .5rem .75rem;
+  color: var(--gris);
+  font-size: .86rem;
+}
+
+.capture:hover {
+  transform: translateY(-3px);
+  border-color: var(--contour);
+  color: var(--encre);
+}
+
+.galerie__vignettes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+
+/* ---------- 3. Explications et compétences ---------- */
+
+.projet-contenu {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+/* la colonne de droite reste visible quand on descend */
+.projet-cote {
+  position: sticky;
+  top: 95px;
+}
+
+.sous-titre {
+  margin-bottom: .9rem;
+  font: 900 1.05rem/1.2 var(--titre);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.projet-competences {
+  display: grid;
+  gap: .8rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.projet-competences li {
+  padding: .85rem .95rem;
+  border: 1.5px solid var(--trait);
+  background: var(--carte);
+}
+
+.projet-competences strong {
+  display: block;
+  margin: .4rem 0 .2rem;
+  font-family: var(--titre);
+  line-height: 1.3;
+}
+
+.projet-competences p {
+  margin: 0;
+  color: var(--gris);
+  font-size: .92rem;
+}
+
+
+/* ---------- 4. Projet précédent et projet suivant ---------- */
+
+.projets-voisins {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.projets-voisins a {
+  display: grid;
+  gap: .25rem;
+  padding: 1rem 1.2rem;
+  border: 2px solid var(--contour);
+  background: var(--carte);
+  text-decoration: none;
+  transition: border-color .2s ease;
+}
+
+.projets-voisins a:hover {
+  border-color: var(--accent);
+  color: var(--encre);
+}
+
+.projets-voisins span {
+  color: var(--accent-texte);
+  font: 800 .8rem/1 var(--titre);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+.projets-voisins strong { font-family: var(--titre); }
+.projets-voisins .suivant { text-align: right; }
+
+
+/* ---------- 5. Visionneuse ----------
+   C'est une balise <dialog>, ouverte par le JavaScript (activerVisionneuse). */
+
+.visionneuse {
+  width: 100%;
+  max-width: min(94vw, 1300px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  touch-action: pan-y pinch-zoom;  /* glisser sur le côté change d'image (voir main.js) */
+}
+
+/* le fond sombre derrière l'image */
+.visionneuse::backdrop { background: rgba(20, 18, 15, .9); }
+.visionneuse figure { margin: 0; }
+
+.visionneuse img {
+  width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  background: #111;
+}
+
+.visionneuse figcaption {
+  padding: .6rem;
+  color: #fff;
+  text-align: center;
+}
+
+.visionneuse__boutons {
+  display: flex;
+  justify-content: center;
+  gap: .6rem;
+}
+
+.bouton-icone {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #fff;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.bouton-icone:hover {
+  border-color: var(--accent-fort);
+  background: var(--accent-fort);
+}
+
+.bouton-icone svg {
+  width: 22px;
+  height: 22px;
+}
+
+
+/* ---------- 6. Écrans plus petits, animations et impression ---------- */
+
+@media screen and (max-width: 980px) {
+  .projet-tete {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .projet-contenu {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .projet-cote { position: static; }
+}
+
+/* téléphone */
+@media screen and (max-width: 760px) {
+  .projets-voisins { grid-template-columns: 1fr; }
+
+  .galerie__vignettes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .7rem;
+  }
+
+  .projets-voisins .suivant { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capture:hover { transform: none; }
+}
+
+@media print {
+  .visionneuse { display: none !important; }
+  .projet-cote { position: static; }
+}

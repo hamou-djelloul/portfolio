@@ -1,0 +1,39 @@
+/* =====================================================================
+   PAGE CERTIFICATIONS (certifications.html)
+   Une carte par certification : le logo, le nom et l'organisme.
+   ===================================================================== */
+
+/* les deux cartes ont la même hauteur */
+.certifs { align-items: stretch; }
+
+.certif__tete {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin-bottom: .9rem;
+}
+
+.certif__tete .boite__titre { margin: 0; }
+
+.certif__logo {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex: none;
+  background: var(--bloc);
+  color: var(--accent);
+  font: 900 1.35rem/1 var(--titre);
+}
+
+.certif__logo svg {
+  width: 28px;
+  height: 28px;
+}
+
+.certif__org {
+  margin: .15rem 0 0;
+  color: var(--gris);
+  font-size: .86rem;
+  line-height: 1.35;
+}

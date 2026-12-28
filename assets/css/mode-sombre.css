@@ -1,0 +1,101 @@
+/* =====================================================================
+   LE MODE SOMBRE
+
+   Ce fichier est chargé en dernier sur toutes les pages. Il ne sert que
+   quand on clique sur la lune : theme.js écrit alors data-theme="sombre"
+   sur la balise <html>. Avec le soleil, le site garde les couleurs de
+   base.css.
+
+   Presque tout se joue dans la partie 1 : on redonne une valeur aux
+   couleurs de base.css, et tout le site suit. L'orange devient bleu, le
+   fond crème devient bleu nuit.
+
+   Dans les pages, media="screen" limite ce fichier à l'écran : elles
+   s'impriment toujours en clair. Seule cv.html ne l'a pas, pour que le CV
+   s'imprime dans le mode affiché.
+
+   Sommaire
+     1. Les couleurs       3. Clair ou sombre seulement
+     2. Les exceptions     4. Changer de mode sans retard
+   ===================================================================== */
+
+/* ---------- 1. Les couleurs ---------- */
+
+:root[data-theme="sombre"] {
+  --fond: #161b24;            /* bleu nuit, plus doux que du vrai noir */
+  --carte: #1e2531;           /* cartes et encadrés, un peu plus clairs que le fond */
+  --encre: #e8ecf2;           /* texte, presque blanc */
+  --gris: #a9b4c3;            /* texte moins important */
+  --trait: #343f4f;           /* bordures fines */
+  --accent: #3b76dd;          /* bleu, à la place de l'orange */
+  --accent-fort: #2f66c9;     /* fond bleu sous un petit texte blanc */
+  --accent-texte: #8fb6f5;    /* texte bleu clair sur le fond foncé */
+  --accent-pale: #25354f;     /* fond des boutons au survol */
+  --bloc: #2b3d5c;            /* boutons et bandeaux foncés, avec un texte blanc */
+  --contour: #66778f;         /* bordures épaisses */
+  --lueur-1: rgba(45, 98, 205, .30);    /* lueurs bleue et violette */
+  --lueur-2: rgba(104, 74, 205, .27);
+  --lueur-souris: rgba(84, 130, 225, .10);
+  --lueur-carte: rgba(110, 160, 255, .17);
+  --ombre-carte: rgba(59, 118, 221, .6);
+  color-scheme: dark;         /* barres de défilement et champs en foncé */
+}
+
+
+/* ---------- 2. Les exceptions ----------
+   Les rares endroits où la couleur est écrite en dur, ou manque de contraste. */
+
+[data-theme="sombre"] code,
+[data-theme="sombre"] .projet__image,
+[data-theme="sombre"] .tableau-e5 .total th,
+[data-theme="sombre"] .tableau-e5 .total td {
+  background: #2a3341;
+}
+
+[data-theme="sombre"] .tableau-e5 .non { color: #75849a; }
+
+/* petit carré vide en bas à droite des cadres de sélection */
+[data-theme="sombre"] .poignee--bd,
+[data-theme="sombre"] .poignees i:nth-child(4),
+[data-theme="sombre"] .robotnik__champ {
+  background: var(--carte);
+}
+
+/* bleu clair sur les blocs foncés, pour que les icônes ressortent */
+[data-theme="sombre"] .certif__logo,
+[data-theme="sombre"] .projet__titre-image svg {
+  color: var(--accent-texte);
+}
+
+/* bouton principal : un peu plus clair au survol, au lieu de plus foncé */
+[data-theme="sombre"] .bouton { border-color: var(--bloc); }
+[data-theme="sombre"] .bouton--contour { border-color: var(--contour); }
+
+[data-theme="sombre"] .bouton:hover {
+  border-color: var(--accent-fort);
+  background: var(--accent-fort);
+}
+
+/* contour de la touche Tab */
+[data-theme="sombre"] :focus-visible { outline-color: var(--accent-texte); }
+
+
+/* ---------- 3. Clair ou sombre seulement ----------
+   Pour montrer un élément dans un seul mode (sur la page CV, chaque mode a
+   son bouton, qui ouvre le PDF de la bonne couleur). */
+
+:root:not([data-theme="sombre"]) .que-sombre,
+[data-theme="sombre"] .que-clair {
+  display: none;
+}
+
+
+/* ---------- 4. Changer de mode sans retard ----------
+   theme.js met cette classe pendant le changement, pour que tout change de
+   couleur en même temps. */
+
+.sans-animation *,
+.sans-animation *::before,
+.sans-animation *::after {
+  transition: none !important;
+}

@@ -1,0 +1,807 @@
+/* =====================================================================
+   PORTFOLIO DE HAMOU DJELLOUL : LA BASE
+
+   Ce fichier est chargé sur toutes les pages. Il contient les couleurs,
+   le haut et le bas de page, et les éléments utilisés un peu partout
+   (boutons, étiquettes orange, encadrés, filtres).
+   Le reste est rangé dans un fichier par sujet :
+
+     profil.css           photo, nom, langages, formations, expériences
+     accueil.css          ce qui est propre à la page d'accueil
+     cartes-projets.css   les cartes de projets
+     page-projet.css      la page de détail d'un projet
+     tableau-e5.css       le tableau E5
+     veille.css           la page Veille
+     certifications.css   la page Certifications
+     cv.css               le CV, à l'écran et imprimé
+     robotnik.css         l'assistant Robotnik, son bouton et sa fenêtre
+     animations.css       les lueurs, le curseur et tout ce qui bouge
+     mode-sombre.css      les couleurs quand on clique sur la lune
+
+   Sommaire de ce fichier
+     1. Couleurs et réglages     5. Boutons
+     2. Réglages généraux        6. Listes, encadrés et colonnes
+     3. Haut de page             7. Compétences et filtres
+     4. Bas de page et titres    8. Écrans plus petits et impression
+
+   Les noms des classes
+     .projet           un élément (ici, une carte de projet)
+     .projet__image    une partie de cet élément
+     .bouton--contour  une variante de l'élément
+
+   Mots utiles
+     var(--accent)     reprend une couleur définie dans la partie 1
+     rem               taille de texte de base (1rem = 16 pixels en général)
+     clamp(a, b, c)    taille qui suit l'écran (b), entre un minimum et un maximum
+     flex et grid      deux façons de placer des éléments côte à côte
+     :hover            quand la souris passe dessus
+     ::before          petit élément ajouté par le CSS (ici, les carrés orange)
+     @media            règles appliquées seulement dans certains cas
+   ===================================================================== */
+
+
+/* ---------- 1. Couleurs et réglages ----------
+   Changer une couleur ici la change sur tout le site. Ce sont celles du mode
+   clair ; celles du mode sombre sont dans mode-sombre.css, avec les mêmes noms. */
+
+:root {
+  --fond: #f2efe9;          /* fond crème de la page */
+  --carte: #fbfaf6;         /* fond des cartes et des encadrés, plus clair */
+  --encre: #171717;         /* texte, presque noir */
+  --gris: #57534d;          /* texte moins important */
+  --trait: #dcd5c9;         /* bordures fines */
+  --accent: #ea6a22;        /* orange du décor et des grandes étiquettes (bleu en mode sombre) */
+  --accent-fort: #c4500f;   /* fond orange sous un petit texte blanc, pour rester lisible */
+  --accent-texte: #a8460a;  /* texte orange sur le fond crème */
+  --accent-pale: #fbe3d4;   /* fond des boutons au survol */
+  --bloc: #171717;          /* boutons et bandeaux foncés, avec un texte blanc dessus */
+  --contour: #171717;       /* bordures épaisses */
+  /* lueurs, plus la dernière valeur est petite, plus la couleur est légère (voir animations.css) */
+  --lueur-1: rgba(255, 196, 140, .30);
+  --lueur-2: rgba(255, 224, 120, .30);
+  --lueur-souris: rgba(255, 200, 146, .12);
+  --lueur-carte: rgba(255, 160, 96, .26);
+  --ombre-carte: rgba(196, 80, 15, .5);
+  /* polices déjà installées sur l'ordinateur du visiteur : rien à télécharger */
+  --titre: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --texte: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  /* largeur maximale du contenu */
+  --largeur: 1120px;
+  color-scheme: light;
+}
+
+
+/* ---------- 2. Réglages généraux ---------- */
+
+/* les marges et les bordures comptent dans la largeur des éléments */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font: 400 1rem/1.65 var(--texte);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* un élément caché par le JavaScript (filtres) doit vraiment disparaître */
+[hidden] { display: none !important; }
+
+h1, h2, h3, h4 {
+  margin: 0 0 .6rem;
+  font-family: var(--titre);
+  line-height: 1.15;
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+p, ul, ol, dl {
+  margin: 0 0 1rem;
+}
+
+/* liens : texte normal, souligné en orange */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover { color: var(--accent-texte); }
+
+/* contour orange quand on navigue avec la touche Tab */
+:focus-visible {
+  outline: 3px solid var(--accent-fort);
+  outline-offset: 3px;
+}
+
+code {
+  padding: .05em .35em;
+  background: #e6e0d6;
+  font: .88em var(--mono);
+}
+
+svg { flex: none; }
+
+/* conteneur : centre le contenu et limite sa largeur */
+.conteneur {
+  width: min(100% - 2.5rem, var(--largeur));
+  margin-inline: auto;
+}
+
+.etroit { max-width: 800px; }
+section { padding-block: clamp(2rem, 5vw, 3.5rem); }
+.suite { padding-top: .5rem; }
+
+/* « Aller au contenu » : hors de l'écran, il apparaît avec la touche Tab */
+.lien-contenu {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 60;
+  padding: .6rem 1rem;
+  background: var(--bloc);
+  color: #fff;
+}
+
+.lien-contenu:focus { top: 1rem; }
+
+/* texte invisible à l'écran, mais lu par les lecteurs d'écran */
+.lecteur-ecran {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* le petit carré orange à la fin des titres, comme le point du CV */
+.point {
+  display: inline-block;
+  width: .19em;
+  height: .19em;
+  margin-left: .05em;
+  background: var(--accent);
+}
+
+
+/* ---------- 3. Haut de page ----------
+   Il reste collé en haut quand on descend dans la page (position: sticky). */
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--fond);
+  border-bottom: 3px solid var(--accent);
+}
+
+/* trois parties : le nom à gauche, le menu au milieu de la page, le contact à droite */
+.entete__barre {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-height: 66px;
+  padding-inline: clamp(1.25rem, 3vw, 3rem);
+}
+
+/* mon nom, à gauche */
+.marque {
+  justify-self: start;
+  color: var(--encre);
+  font: 900 1.3rem/1 var(--titre);
+  letter-spacing: -.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.marque:hover { color: var(--encre); }
+
+/* le bouton « Me contacter », à droite */
+.entete__droite {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+}
+
+.entete__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .55rem .85rem;
+  border: 2px solid var(--contour);
+  color: var(--encre);
+  font: 800 .9rem/1 var(--titre);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.entete__contact svg {
+  width: 18px;
+  height: 18px;
+}
+
+.entete__contact:hover {
+  background: var(--bloc);
+  color: #fff;
+}
+
+/* le soleil et la lune, pour changer les couleurs du site (voir theme.js) */
+.theme {
+  display: flex;
+  border: 2px solid var(--contour);
+}
+
+.theme__bouton {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--encre);
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.theme__bouton svg {
+  width: 19px;
+  height: 19px;
+}
+
+.theme__bouton:hover { background: var(--accent-pale); }
+
+/* le mode choisi */
+.theme__bouton[aria-pressed="true"] {
+  background: var(--accent-fort);
+  color: #fff;
+}
+
+/* le menu, au milieu */
+.menu { justify-self: center; }
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: .55rem .6rem .45rem;
+  border-bottom: 3px solid transparent;
+  color: var(--encre);
+  font: 700 .94rem/1 var(--titre);
+  text-decoration: none;
+}
+
+.menu a:hover {
+  border-bottom-color: var(--trait);
+  color: var(--encre);
+}
+
+/* la page où l'on se trouve est soulignée en orange */
+.menu a[aria-current="page"] { border-bottom-color: var(--accent); }
+
+/* le bouton « Menu », caché sur ordinateur */
+.bouton-menu {
+  display: none;
+  align-items: center;
+  gap: .45rem;
+  padding: .5rem .8rem;
+  border: 2px solid var(--contour);
+  background: transparent;
+  color: var(--encre);
+  font: 800 .9rem/1 var(--titre);
+  cursor: pointer;
+}
+
+.bouton-menu svg {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* ---------- 4. Bas de page et titres ---------- */
+
+.pied {
+  margin-top: 2rem;
+  border-top: 3px solid var(--accent);
+  font-size: .9rem;
+}
+
+.pied__barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  padding: 1.4rem clamp(1.25rem, 3vw, 3rem);
+}
+
+.pied p {
+  margin: 0;
+  color: var(--gris);
+}
+
+.pied ul {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* logos LinkedIn et GitHub : gris comme le texte, orange au survol.
+   Ils restent côte à côte, même quand la ligne est trop courte sur téléphone.
+   Le « padding » agrandit la zone cliquable, la marge négative évite de décaler le reste. */
+.pied__reseaux {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.pied__reseau {
+  display: block;
+  margin: -6px;
+  padding: 6px;
+  color: var(--gris);
+}
+
+.pied__reseau svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+/* étiquette orange (« À PROPOS », « FORMATIONS »…) */
+.etiquette {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: .3em .7em .36em;
+  background: var(--accent);
+  color: #fff;
+  font: 900 1.2rem/1.1 var(--titre);
+  letter-spacing: .01em;
+  text-transform: uppercase;
+}
+
+/* grand titre et texte d'introduction des pages */
+.titre {
+  margin: 0 0 1rem;
+  font: 900 clamp(2.4rem, 6vw, 4rem)/1 var(--titre);
+  letter-spacing: -.035em;
+}
+
+.tete-page { padding-top: clamp(2rem, 5vw, 3.5rem); }
+
+.chapo {
+  max-width: 64ch;
+  margin-bottom: 1.2rem;
+  font-size: 1.12rem;
+}
+
+/* remarque avec un trait orange à gauche */
+.note {
+  max-width: 80ch;
+  padding: .8rem 1rem;
+  border-left: 5px solid var(--accent);
+  background: var(--carte);
+  font-size: .95rem;
+}
+
+.petit-texte {
+  color: var(--gris);
+  font-size: .93rem;
+}
+
+.leger {
+  font-weight: 400;
+  color: var(--gris);
+}
+
+.separateur {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+/* titre de section avec un bouton ou un texte à côté */
+.entete-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.8rem;
+}
+
+.entete-section .etiquette { margin: 0; }
+
+.entete-section p {
+  max-width: 70ch;
+  margin: .7rem 0 0;
+  color: var(--gris);
+}
+
+/* espace au-dessus des étiquettes dans une page de texte */
+.texte .etiquette { margin-top: 1.4rem; }
+.texte .etiquette:first-child { margin-top: 0; }
+
+
+/* ---------- 5. Boutons ---------- */
+
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  margin: 1.2rem 0;
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .75rem 1.15rem;
+  border: 2px solid var(--contour);
+  background: var(--bloc);
+  color: #fff;
+  font: 800 .98rem/1 var(--titre);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.bouton svg {
+  width: 18px;
+  height: 18px;
+}
+
+.bouton:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-fort);
+  background: var(--accent-fort);
+  color: #fff;
+}
+
+/* version avec un fond transparent */
+.bouton--contour {
+  background: transparent;
+  color: var(--encre);
+}
+
+.bouton--contour:hover {
+  border-color: var(--contour);
+  background: var(--bloc);
+  color: #fff;
+}
+
+/* icônes : des dessins SVG au trait, de la couleur du texte */
+.icone {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ---------- 6. Listes, encadrés et colonnes ---------- */
+
+/* liste à carrés orange */
+.liste-carres {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.liste-carres li {
+  position: relative;
+  margin-bottom: .55rem;
+  padding-left: 1.35rem;
+}
+
+.liste-carres li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .5em;
+  width: .62rem;
+  height: .62rem;
+  background: var(--accent);
+}
+
+/* encadrés */
+.boite {
+  padding: 1.4rem 1.5rem;
+  border: 1.5px solid var(--trait);
+  background: var(--carte);
+}
+
+.boite > :last-child { margin-bottom: 0; }
+
+.boite__titre {
+  margin-bottom: .5rem;
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.boite--conclusion {
+  margin-top: 1.6rem;
+  border-left: 5px solid var(--accent);
+}
+
+/* deux ou trois colonnes de même largeur */
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+.trois-colonnes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+/* liste « nom : valeur », avec les balises dl, dt et dd */
+.definitions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .45rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.definitions dt {
+  padding-top: .12rem;
+  color: var(--accent-texte);
+  font: 800 .78rem/1.5 var(--titre);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+.definitions dd { margin: 0; }
+
+/* la même liste, sur une seule ligne */
+.definitions--ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.6rem;
+}
+
+.definitions--ligne div { display: contents; }
+.definitions--ligne dt { padding-top: .2rem; }
+
+.definitions--ligne dd {
+  margin-right: .4rem;
+  font-weight: 600;
+}
+
+
+/* ---------- 7. Compétences et filtres ---------- */
+
+/* pastilles de compétences C1 à C6 */
+.competences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: 0;
+}
+
+.competence {
+  display: inline-block;
+  padding: .22rem .45rem;
+  border: 1.5px solid var(--contour);
+  background: transparent;
+  color: var(--encre);
+  font: 800 .75rem/1 var(--titre);
+}
+
+/* dans le tableau E5, ce sont des boutons */
+button.competence { cursor: pointer; }
+button.competence:hover { background: var(--accent-pale); }
+
+button.competence[aria-pressed="true"] {
+  border-color: var(--accent-fort);
+  background: var(--accent-fort);
+  color: #fff;
+}
+
+/* barre de filtres ; aria-pressed="true" désigne le bouton choisi */
+.filtres {
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  border: 2px solid var(--accent);
+}
+
+.filtre {
+  padding: .6rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--encre);
+  font: 800 .95rem/1 var(--titre);
+  cursor: pointer;
+}
+
+.filtre:hover { background: var(--accent-pale); }
+
+.filtre[aria-pressed="true"] {
+  background: var(--accent-fort);
+  color: #fff;
+}
+
+.filtre__nombre {
+  margin-left: .35rem;
+  font-weight: 600;
+  opacity: .8;
+}
+
+
+/* ---------- 8. Écrans plus petits et impression ----------
+   « screen » limite ces règles à l'écran, pour ne pas toucher au CV imprimé. */
+
+/* écran moyen : le bouton de contact garde seulement son icône */
+@media screen and (max-width: 1200px) {
+  .entete__contact { padding: .55rem; }
+
+  .entete__contact span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* tablette et téléphone : le menu se déplie avec le bouton « Menu » */
+@media screen and (max-width: 980px) {
+  .entete__barre {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .bouton-menu { display: inline-flex; }
+
+  /* moins de place : on montre seulement le mode que l'on peut choisir */
+  .theme__bouton[aria-pressed="true"] { display: none; }
+
+  /* le menu prend toute la largeur ; sans « width » et « justify-self », l'iPhone
+     garde le réglage « centré » de l'ordinateur et le menu devient trop étroit */
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    justify-self: stretch;
+    display: none;
+    border-bottom: 3px solid var(--accent);
+    background: var(--fond);
+    box-shadow: 0 14px 24px -18px rgba(23, 23, 23, .5);
+  }
+
+  .menu.est-ouvert { display: block; }
+
+  .menu ul {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: min(100% - 2.5rem, var(--largeur));
+    margin-inline: auto;
+    padding-block: .4rem 1rem;
+  }
+
+  .menu a {
+    padding: .9rem .2rem;
+    border-bottom: 1px solid var(--trait);
+    font-size: 1.05rem;
+  }
+
+  .menu a[aria-current="page"] { border-bottom: 3px solid var(--accent); }
+  .trois-colonnes { grid-template-columns: 1fr; }
+}
+
+/* téléphone */
+@media screen and (max-width: 760px) {
+  body { font-size: .98rem; }
+  section { padding-block: 1.8rem; }
+  .deux-colonnes { grid-template-columns: 1fr; }
+  .etiquette { font-size: 1.08rem; }
+  .chapo { font-size: 1.04rem; }
+  .boite { padding: 1.15rem 1.1rem; }
+
+  /* filtres : des boutons séparés qui passent à la ligne proprement */
+  .filtres {
+    display: flex;
+    gap: .45rem;
+    border: 0;
+  }
+
+  .filtre {
+    padding: .55rem .8rem;
+    border: 2px solid var(--accent);
+  }
+
+  .definitions--ligne {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .35rem 1rem;
+  }
+
+  .definitions--ligne dd { margin-right: 0; }
+  .pied ul { flex-wrap: wrap; }
+}
+
+/* petit téléphone */
+@media screen and (max-width: 410px) {
+  .marque { font-size: 1.12rem; }
+  .bouton-menu { padding: .5rem .6rem; }
+  .entete__droite { gap: .35rem; }
+}
+
+/* encore plus petit : le bouton du menu garde seulement ses trois barres */
+@media screen and (max-width: 380px) {
+  .bouton-menu span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+/* visiteur qui a demandé moins d'animations dans son système : rien ne bouge */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bouton:hover { transform: none; }
+}
+
+/* impression : on retire ce qui ne sert à rien sur du papier */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+  }
+
+  .entete, .pied, .lien-contenu, .no-print, .filtres {
+    display: none !important;
+  }
+
+  a { text-decoration: none; }
+  section { padding-block: 1rem; }
+  .boite { break-inside: avoid; }
+}

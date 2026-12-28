@@ -1,0 +1,458 @@
+/* =====================================================================
+   PROFIL : TOUT CE QUI ME PRÉSENTE
+   Chargé par l'accueil, la page Parcours et le CV.
+
+   Sommaire
+     1. Photo et son cadre       5. Formations
+     2. Nom et présentation      6. Expériences
+     3. Coordonnées              7. Écrans plus petits
+     4. Langages                 8. Animations et impression
+   ===================================================================== */
+
+
+/* ---------- 1. Photo et son cadre ----------
+   Un cadre en pointillés, quatre poignées orange et une flèche de souris,
+   comme quand on sélectionne une image dans un logiciel de dessin. */
+
+.cadre-photo {
+  position: relative;
+  max-width: 410px;
+  margin: 0 0 2.6rem;
+  padding: 12px;
+  border: 2px dashed var(--contour);
+}
+
+.cadre-photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+/* les poignées : hg = haut gauche, hd = haut droite, bg = bas gauche, bd = bas droite */
+.poignee {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+}
+
+.poignee--hg {
+  top: -11px;
+  left: -11px;
+}
+
+.poignee--hd {
+  top: -11px;
+  right: -11px;
+}
+
+.poignee--bg {
+  bottom: -11px;
+  left: -11px;
+}
+
+.poignee--bd {
+  bottom: -11px;
+  right: -11px;
+  border: 2px solid var(--accent);
+  background: #fff;
+}
+
+/* la flèche de souris, qui bouge un peu au survol */
+.cadre-photo__curseur {
+  position: absolute;
+  right: -36px;
+  bottom: -42px;
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, .25));
+  transition: transform .3s ease;
+}
+
+.cadre-photo:hover .cadre-photo__curseur { transform: translate(-7px, -7px); }
+
+
+/* ---------- 2. Nom et présentation ---------- */
+
+.nom {
+  margin: 0 0 1.2rem;
+  font: 900 clamp(3.3rem, 8vw, 5.7rem)/.9 var(--titre);
+  letter-spacing: -.045em;
+}
+
+.nom__prenom, .nom__famille {
+  display: block;
+}
+
+.nom__famille { text-transform: uppercase; }
+
+/* bandeau orange sous le nom */
+.barre {
+  display: inline-block;
+  margin: 0 0 1.2rem;
+  padding: .45rem .85rem;
+  background: var(--accent);
+  color: #fff;
+  font: 900 1.2rem/1.25 var(--titre);
+  text-transform: uppercase;
+}
+
+.intro {
+  max-width: 58ch;
+  font-size: 1.06rem;
+}
+
+/* qualités : trois cases, celle du milieu en orange */
+.qualites {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.3rem 0 2.3rem;
+  padding: 0;
+  border: 2px solid var(--accent);
+  list-style: none;
+}
+
+.qualites li {
+  padding: .4rem 1rem;
+  font: 800 1.2rem/1.25 var(--titre);
+}
+
+.qualites li:nth-child(2) {
+  background: var(--accent);
+  color: #fff;
+}
+
+
+/* ---------- 3. Coordonnées ----------
+   Trait orange à gauche, icônes dans des carrés orange. */
+
+.infos {
+  display: grid;
+  gap: .75rem;
+  margin: 0 0 2.4rem;
+  padding: .2rem 0 .2rem 1rem;
+  border-left: 2px solid var(--accent);
+  list-style: none;
+}
+
+.infos li {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.infos__icone {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.infos__icone svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* bouton « Copier » à côté de l'e-mail */
+.copier {
+  margin-left: .2rem;
+  padding: .2rem .5rem;
+  border: 1.5px solid var(--contour);
+  background: transparent;
+  color: var(--encre);
+  font: 700 .75rem/1 var(--titre);
+  cursor: pointer;
+}
+
+.copier:hover {
+  background: var(--bloc);
+  color: #fff;
+}
+
+
+/* ---------- 4. Langages ----------
+   Les logos sont dans des tuiles blanches, comme des icônes d'application. */
+
+.tuiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: 0 0 .9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tuile {
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  width: 62px;
+}
+
+.tuile__icone {
+  display: block;
+  width: 62px;
+  height: 62px;
+  padding: 7px;
+  border: 1.5px solid var(--trait);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--trait);
+  transition: transform .25s ease;
+}
+
+.tuile__icone img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tuile:hover .tuile__icone { transform: translateY(-4px) rotate(-4deg); }
+
+.tuile__nom {
+  color: var(--gris);
+  font: 600 .76rem/1.2 var(--texte);
+  text-align: center;
+}
+
+
+/* ---------- 5. Formations ----------
+   Une ligne par diplôme : l'année à gauche, l'intitulé à droite. */
+
+.formation {
+  margin-bottom: 1.3rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.formation:last-of-type { border-bottom: 0; }
+
+.formation h3 {
+  margin: 0;
+  font: 900 1.1rem/1.2 var(--titre);
+  text-transform: uppercase;
+}
+
+.formation__lieu {
+  margin: .15rem 0 .55rem;
+  font-size: .9rem;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.lignes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ligne {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .8rem;
+  margin-top: .4rem;
+}
+
+.ligne__date {
+  position: relative;
+  padding-left: 1.15rem;
+  white-space: nowrap;
+}
+
+.ligne__date::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .45em;
+  width: .7rem;
+  height: .7rem;
+  background: var(--accent);
+}
+
+.ligne__texte {
+  padding-left: .8rem;
+  border-left: 2px solid var(--accent);
+}
+
+.ligne__texte strong {
+  display: block;
+  font: 800 .98rem/1.4 var(--titre);
+}
+
+.ligne__detail {
+  display: block;
+  color: var(--gris);
+  font-size: .9rem;
+}
+
+
+/* ---------- 6. Expériences ----------
+   Un carré orange, le titre en gras, puis les dates. */
+
+.experiences {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0 0 2.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.experience {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.experience::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .42em;
+  width: .75rem;
+  height: .75rem;
+  background: var(--accent);
+}
+
+.experience__titre {
+  margin: 0;
+  font-family: var(--titre);
+  line-height: 1.35;
+}
+
+.experience__titre strong { font-weight: 800; }
+
+.experience__date {
+  margin-left: .6rem;
+  padding-left: .6rem;
+  border-left: 2px solid var(--accent);
+  white-space: nowrap;
+}
+
+.experience__detail {
+  margin: .15rem 0 0;
+  color: var(--gris);
+  font-size: .92rem;
+}
+
+
+/* ---------- 7. Écrans plus petits ---------- */
+
+/* tablette et téléphone : tout passe sur une colonne, et « order » donne la place de chaque bloc */
+@media screen and (max-width: 980px) {
+  .bloc--photo { order: 1; }
+  .bloc--haut { order: 2; }
+  .bloc--apropos { order: 3; }
+
+  .bloc--langages {
+    order: 4;
+    margin-bottom: 1.4rem;
+  }
+
+  .bloc--experiences { order: 5; }
+  .bloc--projets { order: 6; }
+
+  .bloc--formations {
+    order: 7;
+    margin-bottom: 1.6rem;
+  }
+
+  .bloc--certifs { order: 8; }
+
+  .bloc--contact, .bloc--interets {
+    order: 9;
+  }
+
+  .bloc--qr { order: 10; }
+  .cadre-photo { margin-inline: auto; }
+}
+
+/* téléphone */
+@media screen and (max-width: 760px) {
+  .cadre-photo { max-width: 300px; }
+  .cadre-photo__curseur { right: -22px; }
+
+  /* qualités : trois cases de même largeur ; texte plus petit, donc la case du milieu passe à l'orange foncé */
+  .qualites {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .qualites li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .45rem .35rem;
+    font-size: .98rem;
+    text-align: center;
+  }
+
+  .qualites li:nth-child(2) { background: var(--accent-fort); }
+
+  .barre {
+    font-size: 1rem;
+    background: var(--accent-fort);
+  }
+
+  /* logos des langages : 4 par ligne */
+  .tuiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem .6rem;
+  }
+
+  .tuile { width: auto; }
+
+  .tuile__icone {
+    width: 100%;
+    max-width: 66px;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
+
+/* très petit téléphone */
+@media screen and (max-width: 380px) {
+  .nom { font-size: 3rem; }
+  .qualites li { font-size: .9rem; }
+}
+
+
+/* ---------- 8. Animations et impression ---------- */
+
+/* à l'ouverture, les poignées et la flèche apparaissent une par une */
+@media (prefers-reduced-motion: no-preference) {
+  .cadre-photo .poignee { animation: poignee .45s cubic-bezier(.2, 1.6, .4, 1) both; }
+  .cadre-photo .poignee--hd { animation-delay: .1s; }
+  .cadre-photo .poignee--bd { animation-delay: .2s; }
+  .cadre-photo .poignee--bg { animation-delay: .3s; }
+  .cadre-photo__curseur { animation: curseur .8s ease-out .45s both; }
+
+  @keyframes poignee {
+    from { transform: scale(0); }
+  }
+
+  @keyframes curseur {
+    from {
+      opacity: 0;
+      transform: translate(60px, 50px);
+    }
+  }
+}
+
+/* visiteur qui a demandé moins d'animations : rien ne bouge */
+@media (prefers-reduced-motion: reduce) {
+  .tuile:hover .tuile__icone, .cadre-photo:hover .cadre-photo__curseur {
+    transform: none;
+  }
+}
+
+@media print {
+  .copier { display: none !important; }
+}
