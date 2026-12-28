@@ -154,7 +154,7 @@
           <h2 class="etiquette">Ce que j'ai fait</h2>
           <ul class="liste-carres">
             <li>
-              14 pages en HTML, CSS et JavaScript, sans framework. Rien à installer : le site s'ouvre en
+              16 pages en HTML, CSS et JavaScript, sans framework. Rien à installer : le site s'ouvre en
               double-cliquant.
             </li>
             <li>Une mise en page inspirée d'un CV : fond crème, gros titres noirs et étiquettes orange.</li>
@@ -183,12 +183,22 @@
               Robotnik, un assistant IA avec l'humour du méchant de Sonic. Il répond aux questions sur mon
               parcours et mes projets, et à presque tout le reste. On l'ouvre avec le bouton en bas à droite.
             </li>
+            <li>
+              Un <a href="../jeu.html">mini-jeu contre Robotnik</a>, qui marche à la souris, au doigt et au
+              clavier.
+            </li>
+            <li>Un formulaire de contact, qui m'envoie les messages par mail.</li>
+            <li>Une vidéo de mes deux projets d'école, que je n'ai pas le droit de mettre en ligne.</li>
           </ul>
           <h2 class="etiquette">Côté technique</h2>
           <ul class="liste-carres">
             <li>
               Accessible : navigation au clavier, lien pour aller direct au contenu, bons contrastes et textes
               alternatifs sur les images.
+            </li>
+            <li>
+              Le mini-jeu est dessiné dans une balise <code>&lt;canvas&gt;</code>. À chaque image, le JavaScript
+              calcule la place des bombes et vérifie ce qu'elles touchent.
             </li>
             <li>Aucun cookie, aucun traceur, et aucune police ni aucun script qui vient d'un autre site.</li>
             <li>Une politique de sécurité du contenu (CSP) qui n'autorise que les fichiers du site.</li>
@@ -234,9 +244,9 @@
       <div class="conteneur">
         <!-- Liens vers le projet précédent et le projet suivant -->
         <nav class="projets-voisins" aria-label="Autres projets">
-          <a href="kit-tiktok.html">
+          <a href="robotnik-attaque.html">
             <span>← Projet précédent</span>
-            <strong>Kit live TikTok « le chat décide »</strong>
+            <strong>Robotnik attaque, le mini-jeu</strong>
           </a>
           <!-- Dernier projet : on repart du premier -->
           <a class="suivant" href="nike.html">
