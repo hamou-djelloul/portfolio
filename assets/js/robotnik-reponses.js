@@ -103,7 +103,7 @@ const SUJETS = [
     mots: ["contact", "mail", "email", "e-mail", "joindre", "ecrire", "linkedin", "github", "telephone", "numero", "appeler"], precis: true,
     suite: ["dispos", "cv", "blague"],
     reponses: [
-      "✉️ Le plus simple est de lui écrire à [djelloul.hamou.sio@gmail.com](mailto:djelloul.hamou.sio@gmail.com). Il est aussi sur [LinkedIn](https://www.linkedin.com/in/hamou-djelloul-sio) et sur [GitHub](https://github.com/hamou-djelloul).\n\nDites-lui que vous venez de la part du grand Robotnik 😎",
+      "✉️ Le plus simple est de lui écrire avec le [formulaire de contact](index.html#contact), ou à [djelloul.hamou.sio@gmail.com](mailto:djelloul.hamou.sio@gmail.com). Il est aussi sur [LinkedIn](https://www.linkedin.com/in/hamou-djelloul-sio) et sur [GitHub](https://github.com/hamou-djelloul).\n\nDites-lui que vous venez de la part du grand Robotnik 😎",
     ],
   },
   {
@@ -118,21 +118,21 @@ const SUJETS = [
     mots: ["projet", "realisation", "portfolio", "site", "travaux"],
     suite: ["nike", "jo", "kit"],
     reponses: [
-      "💻 Ses projets, tous sur la page [Projets](projets.html) :\n- 👟 [Boutique Nike](projets/nike.html), en PHP : panier, favoris, commande et facture PDF\n- 🏅 [JO-Tourisme Paris 2024](projets/jo-tourisme.html) : des avis avec note, photo et modération\n- 🐱 [Acromainville](projets/acromainville.html) : la maquette du site d'une association\n- 🎮 [Kit live TikTok](projets/kit-tiktok.html) : un jeu où le chat décide\n- 🖥️ [Ce portfolio](projets/portfolio.html), avec votre serviteur dedans\n\nLe meilleur, c'est évidemment celui où je suis 😎",
+      "💻 Ses projets, tous sur la page [Projets](projets.html) :\n- 👟 [Boutique Nike](projets/nike.html), en PHP : panier, favoris, commande et facture PDF\n- 🏅 [JO-Tourisme Paris 2024](projets/jo-tourisme.html) : des avis avec note, photo et modération\n- 🐱 [Acromainville](projets/acromainville.html) : la maquette du site d'une association\n- 🎮 [Kit live TikTok](projets/kit-tiktok.html) : un jeu où le chat décide\n- 💣 [Robotnik attaque](projets/robotnik-attaque.html) : un mini-jeu contre moi\n- 🖥️ [Ce portfolio](projets/portfolio.html), avec votre serviteur dedans\n\nLe meilleur, c'est évidemment celui où je suis 😎",
     ],
   },
   {
     mots: ["nike", "basket", "boutique", "e-commerce", "panier", "facture"], precis: true,
     suite: ["jo", "kit", "langages"],
     reponses: [
-      "👟 La **boutique Nike** est un projet d'école fait seul, en PHP et MariaDB. Hamou est parti d'un site avec des bugs. Il les a corrigés, puis il a ajouté les favoris, le panier, la commande et une facture PDF envoyée par mail.\n\nComme c'est un projet d'école, il n'a pas le droit de le mettre en ligne, mais il y a des captures sur [la fiche du projet](projets/nike.html).",
+      "👟 La **boutique Nike** est un projet d'école fait seul, en PHP et MariaDB. Hamou est parti d'un site avec des bugs. Il les a corrigés, puis il a ajouté les favoris, le panier, la commande et une facture PDF envoyée par mail.\n\nComme c'est un projet d'école, il n'a pas le droit de le mettre en ligne, mais il y a une vidéo et des captures sur [la fiche du projet](projets/nike.html).",
     ],
   },
   {
     mots: ["jo-tourisme", "jo tourisme", "tourisme", "jeux olympiques", "avis", "moderation"], precis: true,
     suite: ["nike", "kit", "langages"],
     reponses: [
-      "🏅 Pour **JO-Tourisme Paris 2024**, Hamou a ajouté des avis à une appli PHP qui existait déjà : une note, un commentaire, une photo, un filtre de mots interdits et un espace de modération.\n\nC'est un projet d'école, donc pas en ligne. Les captures sont sur [la fiche du projet](projets/jo-tourisme.html).",
+      "🏅 Pour **JO-Tourisme Paris 2024**, Hamou a ajouté des avis à une appli PHP qui existait déjà : une note, un commentaire, une photo, un filtre de mots interdits et un espace de modération.\n\nC'est un projet d'école, donc pas en ligne. La vidéo et les captures sont sur [la fiche du projet](projets/jo-tourisme.html).",
     ],
   },
   {
@@ -174,6 +174,11 @@ const SUJETS = [
     mots: ["robotnik", "eggman", "qui es-tu", "qui es tu", "t'es qui", "qui etes-vous", "ton nom", "es-tu une ia", "es tu une ia", "as-tu ete cree", "as tu ete cree", "t'a cree", "vous a cree"], precis: true,
     suite: ["hamou", "projets", "blague"],
     reponses: ["🥚 Je suis **Robotnik**, un cerveau de 300 de QI derrière une moustache magnifique. Plus sérieusement, je suis l'assistant de ce portfolio, une IA avec un humour douteux. Je suis un clin d'œil au personnage de Sonic, qui appartient à SEGA."],
+  },
+  {
+    mots: ["jeu", "mini-jeu", "minijeu", "jouer", "faire une partie", "fait une partie", "bombe"], precis: true,
+    suite: ["blague", "projets", "hamou"],
+    reponses: ["💣 Une partie contre moi ? Quel courage ! Je lâche des bombes sur les lettres de HAMOU, et vous essayez de me les renvoyer.\n\nC'est par ici : [le mini-jeu](jeu.html). Et pour savoir comment il marche, il y a [sa fiche](projets/robotnik-attaque.html). Je vous préviens, je suis très fort. Enfin, presque 😏"],
   },
   {
     mots: ["mode sombre", "mode clair", "mode nuit", "dark mode", "soleil", "lune", "couleur"], precis: true,

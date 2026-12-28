@@ -59,10 +59,11 @@ function activerRobotnik() {
     nike: ["👟 La boutique Nike", "Parle-moi de la boutique Nike"],
     jo: ["🏅 JO-Tourisme", "Parle-moi du projet JO-Tourisme"],
     kit: ["🎮 Le kit TikTok", "Parle-moi du kit live TikTok"],
+    jeu: ["💣 Jouer contre toi", "On fait une partie ?"],
   };
 
   // Celles de la liste « Questions rapides », en bas de la fenêtre
-  const QUESTIONS_RAPIDES = ["hamou", "dispos", "projets", "langages", "experiences", "apres", "contact", "blague"];
+  const QUESTIONS_RAPIDES = ["hamou", "dispos", "projets", "langages", "experiences", "apres", "contact", "blague", "jeu"];
 
   // Après une réponse, c'est l'IA qui écrit les questions pour continuer. Sans l'IA,
   // on prend celles du sujet (« suite » dans robotnik-reponses.js), et cette
@@ -74,17 +75,20 @@ function activerRobotnik() {
   // Pour les pages du site : l'adresse, puis le nom à afficher.
   const PAGES_DU_SITE = new Map([
     ["index.html", "Accueil"],
+    ["index.html#contact", "Formulaire de contact"],
     ["parcours.html", "Parcours"],
     ["projets.html", "Projets"],
     ["e5.html", "Tableau E5"],
     ["veille.html", "Veille"],
     ["certifications.html", "Certifications"],
     ["cv.html", "CV"],
+    ["jeu.html", "Mini-jeu"],
     ["mentions-legales.html", "Mentions légales"],
     ["projets/nike.html", "Boutique en ligne Nike"],
     ["projets/jo-tourisme.html", "JO-Tourisme"],
     ["projets/acromainville.html", "Acromainville"],
     ["projets/kit-tiktok.html", "Kit live TikTok"],
+    ["projets/robotnik-attaque.html", "Robotnik attaque"],
     ["projets/portfolio.html", "Ce portfolio"],
   ]);
   const MON_MAIL = "djelloul.hamou.sio@gmail.com";
@@ -489,6 +493,13 @@ function activerRobotnik() {
     discussion = [];
     garderMemoire();
     toutAfficher();
+  });
+
+  // Le lien du formulaire de contact mène plus bas sur la page d'accueil : si on y est déjà,
+  // la fenêtre se ferme pour le laisser voir
+  messages.addEventListener("click", function (evenement) {
+    const lien = evenement.target.closest("a");
+    if (lien && lien.hash && lien.pathname === location.pathname) fermer();
   });
 
   // La touche Échap ferme la fenêtre

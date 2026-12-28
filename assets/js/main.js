@@ -4,7 +4,8 @@
    Ce fichier gère tout ce qui réagit quand on clique sur le site.
    Il est chargé sur toutes les pages. Chaque fonction cherche d'abord
    les éléments dont elle a besoin : s'ils ne sont pas sur la page,
-   elle ne fait rien.
+   elle ne fait rien. Les plus gros morceaux ont leur propre fichier :
+   theme.js, formulaire.js, jeu.js, robotnik.js et animations.js.
 
    Sommaire
      1. activerMenu()          le menu sur téléphone
@@ -12,6 +13,7 @@
      3. activerTableauE5()     le clic sur C1 à C6 dans le tableau E5
      4. activerVisionneuse()   les captures d'écran en grand
      5. activerCopieEmail()    le bouton « Copier » à côté de l'e-mail
+     6. activerVideos()        les vidéos des projets, en clair ou en sombre
 
    Mots utiles
      querySelector      trouve le premier élément qui correspond
@@ -30,6 +32,7 @@ activerFiltres();
 activerTableauE5();
 activerVisionneuse();
 activerCopieEmail();
+activerVideos();
 
 
 /* ---------- 1. Le menu sur téléphone ----------
@@ -279,5 +282,34 @@ function activerCopieEmail() {
         copierALaMain();
       }
     });
+  });
+}
+
+
+/* ---------- 6. Les vidéos des projets ----------
+   Chaque vidéo existe en clair et en sombre, et le CSS n'en montre qu'une. Si le
+   visiteur change de mode pendant la lecture, l'autre version reprend au même
+   endroit. */
+function activerVideos() {
+  document.querySelectorAll(".video").forEach(function (bloc) {
+    const claire = bloc.querySelector("video.que-clair");
+    const sombre = bloc.querySelector("video.que-sombre");
+
+    // On surveille data-theme, que theme.js écrit sur la balise <html>
+    const surveillant = new MutationObserver(function () {
+      const modeSombre = document.documentElement.dataset.theme === "sombre";
+      const visible = modeSombre ? sombre : claire;
+      const cachee = modeSombre ? claire : sombre;
+
+      // Le son choisi par le visiteur reste le même
+      visible.volume = cachee.volume;
+      visible.muted = cachee.muted;
+      if (cachee.paused) return;
+
+      cachee.pause();
+      visible.currentTime = cachee.currentTime;
+      visible.play();
+    });
+    surveillant.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   });
 }
