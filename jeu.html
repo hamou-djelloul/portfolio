@@ -4,7 +4,7 @@
   Un petit jeu pour faire une pause : renvoyer ses bombes à Robotnik.
 
   Mise en forme : base.css, jeu.css (dossier assets/css)
-  Interactions : main.js, jeu.js (dossier assets/js)
+  Interactions : main.js, jeu-sons.js, jeu.js (dossier assets/js)
 -->
 <html lang="fr">
 <head>
@@ -21,6 +21,19 @@
   <meta name="description" content="Un mini-jeu en JavaScript sur le portfolio de Hamou Djelloul : renvoyez ses bombes à Robotnik avant qu'il casse toutes les lettres.">
   <meta name="author" content="Hamou Djelloul">
 
+  <!-- Ce qui s'affiche quand on partage le lien (WhatsApp, LinkedIn, messages...). L'adresse de
+       l'image doit être complète, avec le nom du site -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Portfolio de Hamou Djelloul">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Robotnik attaque, le mini-jeu · Hamou Djelloul">
+  <meta property="og:description" content="Un mini-jeu en JavaScript sur le portfolio de Hamou Djelloul : renvoyez ses bombes à Robotnik avant qu'il casse toutes les lettres.">
+  <meta property="og:image" content="https://hamou-djelloul.github.io/portfolio/assets/img/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hamou Djelloul, étudiant en BTS SIO option SLAM, cherche du travail et une alternance">
+  <meta name="twitter:card" content="summary_large_image">
+
   <!-- Icône de l'onglet : theme.js met la bleue en mode sombre -->
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
@@ -35,6 +48,7 @@
   <link rel="stylesheet" href="assets/css/mode-sombre.css" media="screen">
   <script src="assets/js/main.js" defer></script>
   <!-- Le mini-jeu -->
+  <script src="assets/js/jeu-sons.js" defer></script>
   <script src="assets/js/jeu.js" defer></script>
   <!-- Robotnik, l'assistant du portfolio : ses réponses préparées, puis la fenêtre de discussion -->
   <script src="assets/js/robotnik-reponses.js" defer></script>
@@ -110,7 +124,17 @@
           <div class="jeu__scene" data-scene>
             <!-- La feuille sur laquelle jeu.js dessine -->
             <canvas class="jeu__toile" tabindex="-1" role="img" aria-label="Robotnik lâche des bombes sur les cinq lettres de HAMOU. Une barre permet de les renvoyer."></canvas>
-            <button class="jeu__pause" type="button" data-pause hidden>Pause</button>
+            <div class="jeu__commandes">
+              <button class="jeu__commande" type="button" data-pause hidden>Pause</button>
+              <!-- Le haut-parleur : des ondes quand le son est allumé, une croix quand il est coupé -->
+              <button class="jeu__commande" type="button" data-son aria-pressed="true" aria-label="Son du jeu" title="Allumer ou couper le son">
+                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>
+                  <path class="son-allume" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"/>
+                  <path class="son-coupe" d="m16 9.5 5 5M21 9.5l-5 5"/>
+                </svg>
+              </button>
+            </div>
 
             <!-- Le panneau du début. jeu.js change son texte pour la pause et la fin. Pendant une pause,
                  « Quitter » prend la place de « Voir mes projets » -->

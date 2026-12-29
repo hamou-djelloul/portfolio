@@ -28,11 +28,12 @@ Le code de mon portfolio, un site en HTML, CSS et JavaScript, sans framework.
 | `index.html`, `projets.html`, `cv.html`... | Une page du site par fichier |
 | `projets/` | Une fiche par projet |
 | `assets/css/` | L'apparence, avec un fichier par sujet |
-| `assets/js/main.js` | Le menu, les filtres, la visionneuse, les vidéos et la copie de l'adresse mail |
+| `assets/js/main.js` | Le menu, les filtres, le tableau E5, la visionneuse, les vidéos et le défilement |
 | `assets/js/theme.js` | Le mode clair et le mode sombre |
 | `assets/js/animations.js` | Les lueurs, le curseur et l'arrivée des blocs |
 | `assets/js/formulaire.js` | L'envoi du formulaire de contact |
 | `assets/js/jeu.js` | Le mini-jeu, dessiné dans une balise `<canvas>` |
+| `assets/js/jeu-sons.js` | Les sons du mini-jeu, fabriqués par le navigateur |
 | `assets/js/robotnik.js` | La fenêtre de l'assistant |
 | `assets/img/`, `assets/video/` et `assets/docs/` | Les images, les vidéos et les documents |
 
@@ -50,7 +51,8 @@ clavier. Au bout de dix bombes, sa batterie est vide et c'est gagné.
 
 - Le code est dans [`assets/js/jeu.js`](assets/js/jeu.js), sans aucune bibliothèque
 - Les réglages (vitesse, nombre de bombes, phrases de Robotnik) sont au début du fichier
-- Le jeu suit le mode clair ou sombre, et on peut mettre en pause, reprendre ou quitter
+- Les sons n'ont aucun fichier audio, le navigateur les fabrique (voir [`jeu-sons.js`](assets/js/jeu-sons.js))
+- Le jeu suit le mode clair ou sombre, et on peut mettre en pause, couper le son ou quitter
 - On peut [y jouer en ligne](https://portfolio-hamou-djelloul.netlify.app/jeu.html)
 
 ## Robotnik

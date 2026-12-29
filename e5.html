@@ -21,6 +21,19 @@
   <meta name="description" content="Le tableau de synthèse E5 de Hamou Djelloul : ses réalisations en cours, en stage et en projet perso, et les compétences du bloc 1 qu'elles couvrent.">
   <meta name="author" content="Hamou Djelloul">
 
+  <!-- Ce qui s'affiche quand on partage le lien (WhatsApp, LinkedIn, messages...). L'adresse de
+       l'image doit être complète, avec le nom du site -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Portfolio de Hamou Djelloul">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Tableau de synthèse E5 · Hamou Djelloul">
+  <meta property="og:description" content="Le tableau de synthèse E5 de Hamou Djelloul : ses réalisations en cours, en stage et en projet perso, et les compétences du bloc 1 qu'elles couvrent.">
+  <meta property="og:image" content="https://hamou-djelloul.github.io/portfolio/assets/img/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hamou Djelloul, étudiant en BTS SIO option SLAM, cherche du travail et une alternance">
+  <meta name="twitter:card" content="summary_large_image">
+
   <!-- Icône de l'onglet : theme.js met la bleue en mode sombre -->
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
@@ -115,11 +128,12 @@
     <section class="suite">
       <div class="conteneur">
         <p class="petit-texte no-print">
-          Cliquez sur une compétence (C1 à C6) pour voir les réalisations qui la couvrent. Passez la souris
-          sur une coche pour lire le détail.
+          Appuyez sur une compétence (C1 à C6) pour voir les réalisations qui la couvrent, ou sur une coche
+          pour lire le détail.
         </p>
 
-        <!-- Une ligne = une réalisation, sa période, puis six cases : une coche (oui) ou un point (non) -->
+        <!-- Une ligne = une réalisation, sa période, puis six cases : une coche (oui) ou un point (non).
+             Le texte de chaque coche est dans son title : main.js l'affiche sous la ligne quand on appuie -->
         <div class="tableau-defile">
           <table class="tableau-e5">
             <caption class="lecteur-ecran">Mes réalisations et les compétences du bloc 1 qu'elles couvrent</caption>
@@ -169,20 +183,20 @@
                 <th scope="row">Remplacer / rajouter des composants (barrette de RAM, disque dur interne)</th>
                 <td>Mars 2025</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Changer ou ajouter une barrette de RAM et un disque dur interne, puis vérifier que le poste les reconnaît.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Changer ou ajouter une barrette de RAM et un disque dur interne, puis vérifier que le poste les reconnaît." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="2" title="Changer ou ajouter une barrette de RAM et un disque dur interne, puis vérifier que le poste les reconnaît.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="2" title="Changer ou ajouter une barrette de RAM et un disque dur interne, puis vérifier que le poste les reconnaît." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="4" title="Changer ou ajouter une barrette de RAM et un disque dur interne, puis vérifier que le poste les reconnaît.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="4" title="Changer ou ajouter une barrette de RAM et un disque dur interne, puis vérifier que le poste les reconnaît." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
@@ -191,14 +205,14 @@
                 <th scope="row">Brassage (utilité, principe de mise en œuvre)</th>
                 <td>Novembre 2025</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Comprendre à quoi sert le brassage et comment relier les prises du réseau aux équipements.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Comprendre à quoi sert le brassage et comment relier les prises du réseau aux équipements." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="2" title="Comprendre à quoi sert le brassage et comment relier les prises du réseau aux équipements.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="2" title="Comprendre à quoi sert le brassage et comment relier les prises du réseau aux équipements." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
@@ -209,14 +223,14 @@
                 <th scope="row">Renommage de PC</th>
                 <td>Novembre 2025</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Donner à un poste un nom clair pour le reconnaître sur le réseau.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Donner à un poste un nom clair pour le reconnaître sur le réseau." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="2" title="Donner à un poste un nom clair pour le reconnaître sur le réseau.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="2" title="Donner à un poste un nom clair pour le reconnaître sur le réseau." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
@@ -227,21 +241,21 @@
                 <th scope="row">Configuration IP statique</th>
                 <td>Novembre 2025</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Donner une adresse IP fixe à un poste et vérifier qu'il communique avec le réseau.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Donner une adresse IP fixe à un poste et vérifier qu'il communique avec le réseau." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="2" title="Donner une adresse IP fixe à un poste et vérifier qu'il communique avec le réseau.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="2" title="Donner une adresse IP fixe à un poste et vérifier qu'il communique avec le réseau." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="5" title="Donner une adresse IP fixe à un poste et vérifier qu'il communique avec le réseau.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="5" title="Donner une adresse IP fixe à un poste et vérifier qu'il communique avec le réseau." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
               </tr>
@@ -249,17 +263,17 @@
                 <th scope="row">Partitionnement de disque</th>
                 <td>Janvier 2026</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Découper un disque en partitions pour séparer le système et les données.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Découper un disque en partitions pour séparer le système et les données." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="5" title="Découper un disque en partitions pour séparer le système et les données.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="5" title="Découper un disque en partitions pour séparer le système et les données." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
               </tr>
@@ -267,21 +281,21 @@
                 <th scope="row">Test de connectivité (ping) via Wireshark</th>
                 <td>Février 2026</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Lancer un ping et lire les paquets dans Wireshark pour vérifier que deux machines se parlent.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Lancer un ping et lire les paquets dans Wireshark pour vérifier que deux machines se parlent." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="2" title="Lancer un ping et lire les paquets dans Wireshark pour vérifier que deux machines se parlent.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="2" title="Lancer un ping et lire les paquets dans Wireshark pour vérifier que deux machines se parlent." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="5" title="Lancer un ping et lire les paquets dans Wireshark pour vérifier que deux machines se parlent.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="5" title="Lancer un ping et lire les paquets dans Wireshark pour vérifier que deux machines se parlent." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
               </tr>
@@ -289,14 +303,14 @@
                 <th scope="row">Mises à jour de pilotes</th>
                 <td>Mars 2026</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Mettre à jour les pilotes d'un poste pour que tout le matériel fonctionne bien.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Mettre à jour les pilotes d'un poste pour que tout le matériel fonctionne bien." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="2" title="Mettre à jour les pilotes d'un poste pour que tout le matériel fonctionne bien.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="2" title="Mettre à jour les pilotes d'un poste pour que tout le matériel fonctionne bien." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
@@ -307,21 +321,21 @@
                 <th scope="row">Installation de Windows</th>
                 <td>Avril 2026</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Installer Windows sur un poste et le préparer pour son utilisateur.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Installer Windows sur un poste et le préparer pour son utilisateur." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="2" title="Installer Windows sur un poste et le préparer pour son utilisateur.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="2" title="Installer Windows sur un poste et le préparer pour son utilisateur." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="5" title="Installer Windows sur un poste et le préparer pour son utilisateur.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="5" title="Installer Windows sur un poste et le préparer pour son utilisateur." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
               </tr>
@@ -329,36 +343,36 @@
                 <th scope="row">Initiation au Google Hacking</th>
                 <td>Septembre 2026</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Utiliser les opérateurs de recherche de Google pour voir ce qu'un site laisse visible à tout le monde.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Utiliser les opérateurs de recherche de Google pour voir ce qu'un site laisse visible à tout le monde." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="3" title="Utiliser les opérateurs de recherche de Google pour voir ce qu'un site laisse visible à tout le monde.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="3" title="Utiliser les opérateurs de recherche de Google pour voir ce qu'un site laisse visible à tout le monde." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="6" title="Utiliser les opérateurs de recherche de Google pour voir ce qu'un site laisse visible à tout le monde.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="6" title="Utiliser les opérateurs de recherche de Google pour voir ce qu'un site laisse visible à tout le monde." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
               </tr>
               <tr data-ligne>
                 <th scope="row">Configuration du BIOS</th>
                 <td>Octobre 2026</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Régler le BIOS d'un poste, par exemple l'ordre de démarrage, la date et l'heure.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Régler le BIOS d'un poste, par exemple l'ordre de démarrage, la date et l'heure." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="2" title="Régler le BIOS d'un poste, par exemple l'ordre de démarrage, la date et l'heure.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="2" title="Régler le BIOS d'un poste, par exemple l'ordre de démarrage, la date et l'heure." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
@@ -369,25 +383,25 @@
                 <th scope="row"><a href="projets/nike.html">Boutique en ligne Nike</a></th>
                 <td>Automne 2026</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Un invité peut seulement regarder. Un client connecté gère son panier, ses favoris et ses commandes. Les mots de passe sont hachés.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Un invité peut seulement regarder. Un client connecté gère son panier, ses favoris et ses commandes. Les mots de passe sont hachés." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="2" title="J'ai corrigé les bugs du site, puis ajouté les évolutions demandées : favoris, mode invité, facture PDF par mail.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="2" title="J'ai corrigé les bugs du site, puis ajouté les évolutions demandées : favoris, mode invité, facture PDF par mail." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="3" title="Le site utilise les données de la boutique : catalogue, nouveautés, recherche et avis.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="3" title="Le site utilise les données de la boutique : catalogue, nouveautés, recherche et avis." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="5" title="J'ai testé tout le parcours (inscription, panier, commande, facture) et écrit le manuel et la procédure d'installation.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="5" title="J'ai testé tout le parcours (inscription, panier, commande, facture) et écrit le manuel et la procédure d'installation." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
               </tr>
@@ -397,25 +411,25 @@
                 </th>
                 <td>Automne 2026</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Chaque rôle a ses droits et seul l'admin peut modérer. Les erreurs vont dans un journal, les visiteurs ne les voient pas.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Chaque rôle a ses droits et seul l'admin peut modérer. Les erreurs vont dans un journal, les visiteurs ne les voient pas." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="2" title="J'ai traité une demande d'évolution (mission 19) sur une appli qui existait déjà, après avoir corrigé ses bugs.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="2" title="J'ai traité une demande d'évolution (mission 19) sur une appli qui existait déjà, après avoir corrigé ses bugs." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="3" title="Les avis et la note moyenne mettent en valeur les offres du site à partir de ses données.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="3" title="Les avis et la note moyenne mettent en valeur les offres du site à partir de ses données." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="5" title="J'ai testé les cas d'erreur (mot interdit, photo refusée, deuxième avis) et écrit la procédure d'installation avec les comptes de test.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="5" title="J'ai testé les cas d'erreur (mot interdit, photo refusée, deuxième avis) et écrit la procédure d'installation avec les comptes de test." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
               </tr>
@@ -423,22 +437,22 @@
                 <th scope="row">Manipulation de VirtualBox</th>
                 <td>Novembre 2026</td>
                 <td class="case">
-                  <span class="oui" data-competence="1" title="Créer des machines virtuelles pour tester des systèmes sans toucher à mon propre PC.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="1" title="Créer des machines virtuelles pour tester des systèmes sans toucher à mon propre PC." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="5" title="Créer des machines virtuelles pour tester des systèmes sans toucher à mon propre PC.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="5" title="Créer des machines virtuelles pour tester des systèmes sans toucher à mon propre PC." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="6" title="Créer des machines virtuelles pour tester des systèmes sans toucher à mon propre PC.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="6" title="Créer des machines virtuelles pour tester des systèmes sans toucher à mon propre PC." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
               </tr>
               <tr data-ligne>
@@ -450,9 +464,9 @@
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="6" title="J'ai choisi un sujet, je le suis avec Google Alertes et je note la date et la source de chaque info.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="6" title="J'ai choisi un sujet, je le suis avec Google Alertes et je note la date et la source de chaque info." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
               </tr>
               <tr data-ligne>
@@ -461,16 +475,16 @@
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="3" title="Je soigne l'image que je donne en ligne avec un site clair, accessible et sans pistage, qui respecte les règles (mentions légales, droits des marques).">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="3" title="Je soigne l'image que je donne en ligne avec un site clair, accessible et sans pistage, qui respecte les règles (mentions légales, droits des marques)." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="6" title="Je gère mon image pro avec un site qui montre mon parcours, mes projets, ma veille et mon projet d'études.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="6" title="Je gère mon image pro avec un site qui montre mon parcours, mes projets, ma veille et mon projet d'études." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
               </tr>
             </tbody>
@@ -488,14 +502,14 @@
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="3" title="Le site donne une bonne image de l'association : chats à adopter, chiffres, valeurs, appels aux dons et aux bénévoles.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="3" title="Le site donne une bonne image de l'association : chats à adopter, chiffres, valeurs, appels aux dons et aux bénévoles." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="4" title="Le travail était réparti dans le groupe : j'ai conçu la maquette de base que les autres ont suivie, puis l'en-tête et la page d'accueil.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="4" title="Le travail était réparti dans le groupe : j'ai conçu la maquette de base que les autres ont suivie, puis l'en-tête et la page d'accueil." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
@@ -510,24 +524,24 @@
                 <td>Hors formation</td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
                 <td class="case">
-                  <span class="oui" data-competence="2" title="Le bouton de diagnostic et un chapitre de dépannage aident à régler les problèmes d'installation. Je réponds aussi aux questions sur TikTok.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="2" title="Le bouton de diagnostic et un chapitre de dépannage aident à régler les problèmes d'installation. Je réponds aussi aux questions sur TikTok." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="3" title="Le kit a sa boutique en ligne, avec une fiche produit, un prix et des conditions d'utilisation, pensée par rapport à la concurrence.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="3" title="Le kit a sa boutique en ligne, avec une fiche produit, un prix et des conditions d'utilisation, pensée par rapport à la concurrence." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="4" title="J'ai mené le projet seul de bout en bout : l'idée, le jeu, le guide, puis la mise en vente.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="4" title="J'ai mené le projet seul de bout en bout : l'idée, le jeu, le guide, puis la mise en vente." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case">
-                  <span class="oui" data-competence="5" title="Le jeu est prêt à l'emploi (double-clic sur Windows) et livré avec un guide pour l'installer et le brancher à TikTok LIVE Studio.">
-                    ✓<span class="lecteur-ecran"> oui</span>
-                  </span>
+                  <button class="oui" data-competence="5" title="Le jeu est prêt à l'emploi (double-clic sur Windows) et livré avec un guide pour l'installer et le brancher à TikTok LIVE Studio." type="button" aria-expanded="false">
+                    ✓<span class="lecteur-ecran"> oui, lire le détail</span>
+                  </button>
                 </td>
                 <td class="case"><span class="non" aria-hidden="true">·</span><span class="lecteur-ecran">non</span></td>
               </tr>
