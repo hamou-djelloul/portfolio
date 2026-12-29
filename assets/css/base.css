@@ -512,6 +512,26 @@ section { padding-block: clamp(2rem, 5vw, 3.5rem); }
   color: #fff;
 }
 
+/* « Retour en haut », sur les longues pages, juste au-dessus du bouton de Robotnik.
+   Il est fabriqué par main.js, et la fenêtre de Robotnik passe devant */
+.retour-haut {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 5.6rem;
+  z-index: 29;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid var(--contour);
+  background: var(--carte);
+  color: var(--encre);
+  font: 800 1.3rem/1 var(--titre);
+  cursor: pointer;
+  transition: background-color .2s ease, transform .25s ease, visibility .25s;
+}
+
+.retour-haut:hover { background: var(--accent-pale); }
+
 /* icônes : des dessins SVG au trait, de la couleur du texte */
 .icone {
   fill: none;
@@ -769,6 +789,17 @@ button.competence[aria-pressed="true"] {
 
   .definitions--ligne dd { margin-right: 0; }
   .pied ul { flex-wrap: wrap; }
+
+  /* centré au-dessus de la photo de Robotnik ; il sort de l'écran quand on descend */
+  .retour-haut {
+    right: calc(1rem + 9px);
+    bottom: 5.8rem;
+  }
+
+  .on-descend .retour-haut {
+    transform: translateX(5rem);
+    visibility: hidden;
+  }
 }
 
 /* petit téléphone */
@@ -793,6 +824,7 @@ button.competence[aria-pressed="true"] {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .bouton:hover { transform: none; }
+  .retour-haut { transition: none; }
 }
 
 /* impression : on retire ce qui ne sert à rien sur du papier */

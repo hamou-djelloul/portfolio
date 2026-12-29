@@ -54,21 +54,41 @@ table.tableau-e5 {
 
 .tableau-e5 tbody th { font-weight: 700; }
 
+/* les coches sont des boutons : un clic affiche leur texte sous la ligne */
 .tableau-e5 .oui {
   display: inline-grid;
   place-items: center;
   width: 1.55rem;
   height: 1.55rem;
+  padding: 0;
+  border: 0;
   background: var(--accent);
   color: #fff;
+  font: inherit;
   font-weight: 900;
-  cursor: help;
+  cursor: pointer;
 }
+
+.tableau-e5 .oui:hover { background: var(--accent-fort); }
+
+/* la coche dont le texte est ouvert, et ce texte */
+.tableau-e5 .oui[aria-expanded="true"] {
+  background: var(--accent-fort);
+  box-shadow: 0 0 0 2px var(--carte), 0 0 0 4px var(--accent-fort);
+}
+
+.tableau-e5 .detail td {
+  background: var(--accent-pale);
+  box-shadow: inset 5px 0 0 var(--accent);
+}
+
+.tableau-e5 .detail strong { display: block; }
 
 .tableau-e5 .non { color: #b3ab9e; }
 
 /* ligne mise en retrait quand elle n'a pas la compétence choisie */
-.tableau-e5 tr.est-pale { opacity: .28; }
+.tableau-e5 tr.est-pale,
+.tableau-e5 tr.est-pale + .detail { opacity: .28; }
 
 /* ligne du total */
 .tableau-e5 .total th, .tableau-e5 .total td {
@@ -155,8 +175,23 @@ table.tableau-e5 {
     height: 1.35rem;
   }
 
+  .tableau-e5 .detail td { padding: .7rem .8rem .8rem; }
+
+  /* on peut appuyer n'importe où dans la case, pas seulement sur le petit carré */
+  .tableau-e5 .case { position: relative; }
+
+  .tableau-e5 .case button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  /* des boutons C1 à C6 assez grands pour un doigt */
+  .tableau-e5 thead .case { padding: .4rem .12rem; }
+
   .tableau-e5 thead .competence {
-    padding: .2rem .28rem;
-    font-size: .68rem;
+    width: 100%;
+    padding: .65rem 0;
+    font-size: .74rem;
   }
 }

@@ -299,6 +299,13 @@
     right: 1rem;
     bottom: 1rem;
     padding: .25rem;
+    transition: background-color .2s ease, transform .25s ease, visibility .25s;
+  }
+
+  /* il sort de l'écran quand on descend, pour laisser lire (voir main.js, partie 7) */
+  .on-descend .robotnik__bouton {
+    transform: translateX(6rem);
+    visibility: hidden;
   }
 
   .robotnik__bouton span {
@@ -347,5 +354,6 @@
 @media (prefers-reduced-motion: reduce) {
   .robotnik__fenetre,
   .robotnik__attente i { animation: none; }
+  .robotnik__bouton { transition: none; }
   .robotnik__bouton:hover { transform: none; }
 }

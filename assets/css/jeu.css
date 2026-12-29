@@ -67,11 +67,22 @@
 
 .jeu__toile:focus { outline: 0; }
 
-.jeu__pause {
+/* les boutons « Pause » et du son, en haut à droite, par-dessus le panneau */
+.jeu__commandes {
   position: absolute;
   top: .7rem;
   right: .7rem;
-  padding: .55rem .8rem;
+  z-index: 1;
+  display: flex;
+  gap: .4rem;
+}
+
+.jeu__commande {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 .8rem;
   border: 2px solid var(--contour);
   background: var(--carte);
   color: var(--encre);
@@ -79,7 +90,18 @@
   cursor: pointer;
 }
 
-.jeu__pause:hover { background: var(--accent-pale); }
+.jeu__commande:hover { background: var(--accent-pale); }
+
+.jeu__commande[data-son] { padding: 0; }
+
+.jeu__commande svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* aria-pressed="true" : le son est allumé */
+[aria-pressed="true"] .son-coupe,
+[aria-pressed="false"] .son-allume { display: none; }
 
 .jeu__aide { margin: 1rem 0 0; }
 
@@ -139,7 +161,8 @@
 }
 
 .jeu-en-cours .viseur.est-visible { opacity: 0; }
-.jeu-en-cours .robotnik__bouton { visibility: hidden; }
+.jeu-en-cours .robotnik__bouton,
+.jeu-en-cours .retour-haut { visibility: hidden; }
 
 
 /* ---------- 4. Téléphone ----------
