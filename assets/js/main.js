@@ -10,10 +10,11 @@
    Sommaire
      1. activerMenu()          le menu sur téléphone
      2. activerFiltres()       les boutons de filtre (projets et veille)
-     3. activerTableauE5()     le clic sur C1 à C6 dans le tableau E5
+     3. activerTableauE5()     les clics sur C1 à C6 et sur les coches du tableau E5
      4. activerVisionneuse()   les captures d'écran en grand
      5. activerCopieEmail()    le bouton « Copier » à côté de l'e-mail
      6. activerVideos()        les vidéos des projets, en clair ou en sombre
+     7. activerDefilement()    le bouton « Retour en haut », et Robotnik qui laisse lire
 
    Mots utiles
      querySelector      trouve le premier élément qui correspond
@@ -33,6 +34,7 @@ activerTableauE5();
 activerVisionneuse();
 activerCopieEmail();
 activerVideos();
+activerDefilement();
 
 
 /* ---------- 1. Le menu sur téléphone ----------
@@ -49,11 +51,20 @@ function activerMenu() {
     bouton.setAttribute("aria-expanded", estOuvert);
   });
 
-  // La touche Échap ferme aussi le menu
+  function fermer() {
+    menu.classList.remove("est-ouvert");
+    bouton.setAttribute("aria-expanded", "false");
+  }
+
+  // Un appui à côté du menu le ferme aussi, à la souris comme au doigt
+  document.addEventListener("pointerdown", function (evenement) {
+    if (!menu.contains(evenement.target) && !bouton.contains(evenement.target)) fermer();
+  });
+
+  // Et la touche Échap
   document.addEventListener("keydown", function (evenement) {
     if (evenement.key === "Escape" && menu.classList.contains("est-ouvert")) {
-      menu.classList.remove("est-ouvert");
-      bouton.setAttribute("aria-expanded", "false");
+      fermer();
       bouton.focus();
     }
   });
@@ -146,7 +157,10 @@ function lireFiltre(groupe) {
 /* ---------- 3. Le tableau E5 ----------
    Un clic sur C1 à C6 fait ressortir les réalisations qui montrent cette
    compétence : les autres lignes deviennent pâles (classe "est-pale").
-   Un deuxième clic sur le même bouton remet tout le tableau normal. */
+   Un deuxième clic sur le même bouton remet tout le tableau normal.
+
+   Un clic sur une coche affiche son texte juste en dessous de la ligne. Ça
+   marche aussi au doigt, alors que l'infobulle demande une souris. */
 function activerTableauE5() {
   const tableau = document.querySelector("table.tableau-e5");
   if (!tableau) return;
@@ -168,6 +182,33 @@ function activerTableauE5() {
         const aLaCompetence = ligne.querySelector(`.oui[data-competence="${numero}"]`) !== null;
         ligne.classList.toggle("est-pale", !dejaActif && !aLaCompetence);
       });
+    });
+  });
+
+  tableau.querySelectorAll("button.oui").forEach(function (coche) {
+    coche.addEventListener("click", function () {
+      const ligne = coche.closest("tr");
+      const ligneSuivante = ligne.nextElementSibling;
+      const dejaOuverte = coche.getAttribute("aria-expanded") === "true";
+
+      // On ferme le texte ouvert sous cette ligne, s'il y en a un
+      ligne.querySelectorAll("button.oui").forEach((autre) => autre.setAttribute("aria-expanded", "false"));
+      if (ligneSuivante && ligneSuivante.matches(".detail")) ligneSuivante.remove();
+      if (dejaOuverte) return;
+
+      // Le nom de la compétence est dans le bouton du haut (« C4 : Travailler en mode projet »)
+      const boutonDuHaut = tableau.querySelector(`thead [data-competence="${coche.dataset.competence}"]`);
+      const nom = document.createElement("strong");
+      nom.textContent = boutonDuHaut.title;
+
+      const detail = document.createElement("tr");
+      detail.className = "detail";
+      const grandeCase = detail.insertCell();
+      grandeCase.colSpan = 8; // toute la largeur du tableau
+      grandeCase.append(nom, coche.title);
+
+      ligne.after(detail);
+      coche.setAttribute("aria-expanded", "true");
     });
   });
 }
@@ -312,4 +353,52 @@ function activerVideos() {
     });
     surveillant.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   });
+}
+
+
+/* ---------- 7. Le défilement ----------
+   Sur les longues pages, un bouton propose de revenir en haut.
+
+   Sur téléphone, les boutons posés sur la page cachent un peu de texte. Quand on
+   descend, on met donc la classe "on-descend" sur la page, et le CSS les cache.
+   Ils reviennent dès qu'on remonte un peu, ou tout en bas de la page. */
+function activerDefilement() {
+  const PETIT_MOUVEMENT = 12; // en pixels, pour ignorer un doigt qui tremble
+  const BORD = 60;            // assez près du haut ou du bas pour tout montrer
+  const page = document.documentElement;
+  let ancienneHauteur = window.scrollY;
+
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.className = "retour-haut no-print";
+  bouton.textContent = "↑";
+  bouton.title = "Retour en haut";
+  bouton.setAttribute("aria-label", "Retour en haut de la page");
+  bouton.hidden = true;
+  document.body.append(bouton);
+
+  bouton.addEventListener("click", function () {
+    // Le bouton va disparaître : le clavier repart du début de la page
+    document.querySelector(".marque").focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  });
+
+  function surveiller() {
+    // L'iPhone dépasse un peu les bords de la page quand il rebondit, d'où les deux limites
+    const toutEnBas = page.scrollHeight - window.innerHeight;
+    const hauteur = Math.min(Math.max(window.scrollY, 0), toutEnBas);
+
+    bouton.hidden = hauteur < window.innerHeight * 1.5;
+
+    if (hauteur < BORD || hauteur > toutEnBas - BORD) {
+      page.classList.remove("on-descend");
+    } else if (Math.abs(hauteur - ancienneHauteur) < PETIT_MOUVEMENT) {
+      return; // trop petit : on attend la suite du mouvement
+    } else {
+      page.classList.toggle("on-descend", hauteur > ancienneHauteur);
+    }
+    ancienneHauteur = hauteur;
+  }
+  window.addEventListener("scroll", surveiller, { passive: true });
+  surveiller();
 }

@@ -12,6 +12,7 @@
    Sommaire
      1. Envoyer le message
      2. Afficher le résultat
+     3. Garder le message si on change de page
    ===================================================================== */
 
 "use strict";
@@ -85,6 +86,7 @@ function activerFormulaire() {
   function direMerci() {
     merci.querySelector("[data-adresse]").textContent = formulaire.elements.email.value;
     formulaire.reset();
+    effacerLeBrouillon();
     formulaire.hidden = true;
     merci.hidden = false;
     merci.focus(); // les lecteurs d'écran lisent la confirmation
@@ -107,4 +109,47 @@ function activerFormulaire() {
     formulaire.hidden = false;
     formulaire.elements.nom.focus();
   });
+
+
+  /* ---------- 3. Garder le message si on change de page ----------
+     Le visiteur peut aller voir un projet au milieu de son message : il le retrouve
+     en revenant. Le brouillon reste dans son onglet (sessionStorage) et disparaît
+     quand il le ferme, ou quand le message est parti. Les « try » évitent une erreur
+     si le navigateur bloque cette mémoire. */
+
+  const NOM_DU_BROUILLON = "brouillon-contact";
+  const CHAMPS = ["nom", "email", "message"];
+
+  function garderLeBrouillon() {
+    const brouillon = {};
+    CHAMPS.forEach((nom) => { brouillon[nom] = formulaire.elements[nom].value; });
+    try {
+      sessionStorage.setItem(NOM_DU_BROUILLON, JSON.stringify(brouillon));
+    } catch (erreur) {
+      // le formulaire marche quand même, le brouillon est juste oublié
+    }
+  }
+
+  function remettreLeBrouillon() {
+    try {
+      const brouillon = JSON.parse(sessionStorage.getItem(NOM_DU_BROUILLON)) || {};
+      CHAMPS.forEach(function (nom) {
+        const champ = formulaire.elements[nom];
+        if (!champ.value && brouillon[nom]) champ.value = brouillon[nom];
+      });
+    } catch (erreur) {
+      // brouillon illisible : le formulaire reste vide
+    }
+  }
+
+  function effacerLeBrouillon() {
+    try {
+      sessionStorage.removeItem(NOM_DU_BROUILLON);
+    } catch (erreur) {
+      // il n'y avait rien à effacer
+    }
+  }
+
+  formulaire.addEventListener("input", garderLeBrouillon);
+  remettreLeBrouillon();
 }

@@ -8,7 +8,8 @@
 
    Le jeu est dessiné dans une balise <canvas>, une sorte de feuille blanche
    pour le JavaScript. Environ 60 fois par seconde, on avance un peu tout ce
-   qui bouge (partie 4), puis on redessine toute la feuille (partie 5).
+   qui bouge (partie 4), puis on redessine toute la feuille (partie 5). Les
+   sons sont dans leur propre fichier, jeu-sons.js.
 
    Sommaire
      1. Les réglages                  4. Faire avancer la partie
@@ -68,10 +69,13 @@ function activerJeu() {
   const texte = jeu.querySelector("[data-texte]");
   const boutonJouer = jeu.querySelector("[data-jouer]");
   const boutonPause = jeu.querySelector("[data-pause]");
+  const boutonSon = jeu.querySelector("[data-son]");
   const boutonQuitter = jeu.querySelector("[data-quitter]");
   const lienProjets = jeu.querySelector("[data-projets]");
   const annonce = jeu.querySelector("[data-annonce-jeu]"); // lue par les lecteurs d'écran
   const texteRecord = jeu.querySelector("[data-record]");
+
+  const sons = creerSons(); // voir jeu-sons.js
 
   const photo = new Image();
   photo.src = jeu.dataset.photo;
@@ -167,6 +171,7 @@ function activerJeu() {
 
   function terminer(gagne) {
     changerEtat(gagne ? "gagne" : "perdu");
+    sons.jouer(etat);
     if (gagne) {
       const secondes = Math.round(partie.temps);
       const nouveauRecord = garderRecord(secondes);
@@ -364,6 +369,7 @@ function activerJeu() {
     bombe.vy = -Math.abs(bombe.vy) * 1.9;
     bombe.vx = -bombe.vy * borner(versRobotnik * AIDE_POUR_VISER + coteTouche * 0.6, -1.6, 1.6);
     exploser(bombe.x, barreY(), 5, couleurs.accent);
+    sons.jouer("renvoi");
   }
 
   function toucheRobotnik(bombe) {
@@ -378,6 +384,7 @@ function activerJeu() {
     partie.robotnik.douleur = 1;
     parler(partie.batterie === BATTERIE / 2 ? "colere" : "touche");
     exploser(bombe.x, bombe.y, 18, couleurs.accent);
+    sons.jouer("touche");
   }
 
   function reparer(outil) {
@@ -386,6 +393,7 @@ function activerJeu() {
     if (numero === -1) return;
     partie.lettres[numero] = true;
     parler("repare");
+    sons.jouer("repare");
     exploser(milieuDeLaLettre(numero), solY() + 30, 14, couleurs.accent);
     annonce.textContent = "Lettre " + PRENOM[numero] + " réparée.";
   }
@@ -402,6 +410,7 @@ function activerJeu() {
     partie.secousse = 1;
     exploser(milieuDeLaLettre(numero), solY() + 36, 22, couleurs.encre);
     parler("casse");
+    sons.jouer("casse");
     annonce.textContent = "Lettre " + PRENOM[numero] + " cassée.";
   }
 
@@ -666,9 +675,14 @@ function activerJeu() {
   boutonPause.addEventListener("click", mettreEnPause);
   boutonQuitter.addEventListener("click", quitter);
   boutonJouer.addEventListener("click", function () {
+    sons.reveiller();
     if (etat === "pause") changerEtat("joue");
     else commencer();
   });
+
+  // aria-pressed change aussi le dessin du bouton (voir jeu.css)
+  boutonSon.setAttribute("aria-pressed", sons.sontActifs());
+  boutonSon.addEventListener("click", () => boutonSon.setAttribute("aria-pressed", sons.changer()));
 
   // Le jeu se redessine si la fenêtre change de taille, ou si on passe du soleil à la lune
   window.addEventListener("resize", mesurer);
