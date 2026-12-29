@@ -21,6 +21,19 @@
   <meta name="description" content="J'ai ajouté des avis avec note et photo à une appli PHP qui existait déjà, avec un filtre de mots interdits et un espace de modération.">
   <meta name="author" content="Hamou Djelloul">
 
+  <!-- Ce qui s'affiche quand on partage le lien (WhatsApp, LinkedIn, messages...). L'adresse de
+       l'image doit être complète, avec le nom du site -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Portfolio de Hamou Djelloul">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="JO-Tourisme Paris 2024 : module d'avis · Hamou Djelloul">
+  <meta property="og:description" content="J'ai ajouté des avis avec note et photo à une appli PHP qui existait déjà, avec un filtre de mots interdits et un espace de modération.">
+  <meta property="og:image" content="https://hamou-djelloul.github.io/portfolio/assets/img/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hamou Djelloul, étudiant en BTS SIO option SLAM, cherche du travail et une alternance">
+  <meta name="twitter:card" content="summary_large_image">
+
   <!-- Icône de l'onglet : theme.js met la bleue en mode sombre -->
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 
@@ -132,13 +145,16 @@
       </div>
 
       <!-- La vidéo du projet, en deux versions : claire et sombre. preload="none" : elle se charge
-           seulement quand on appuie sur lecture -->
+           seulement quand on appuie sur lecture. Sur téléphone et tablette, le navigateur prend le fichier
+           « petit », presque trois fois plus léger -->
       <figure class="video">
         <div class="video__cadre">
           <video class="que-clair" controls playsinline preload="none" width="1920" height="1080" poster="../assets/video/jo-tourisme-clair.jpg" aria-label="Vidéo avec de la musique : un avis refusé à cause d'un mot interdit, un avis publié, puis la modération">
+            <source src="../assets/video/jo-tourisme-clair-petit.mp4" type="video/mp4" media="(max-width: 980px)">
             <source src="../assets/video/jo-tourisme-clair.mp4" type="video/mp4">
           </video>
           <video class="que-sombre" controls playsinline preload="none" width="1920" height="1080" poster="../assets/video/jo-tourisme-sombre.jpg" aria-label="Vidéo avec de la musique : un avis refusé à cause d'un mot interdit, un avis publié, puis la modération">
+            <source src="../assets/video/jo-tourisme-sombre-petit.mp4" type="video/mp4" media="(max-width: 980px)">
             <source src="../assets/video/jo-tourisme-sombre.mp4" type="video/mp4">
           </video>
           <span class="poignees" aria-hidden="true"><i></i><i></i><i></i><i></i></span>

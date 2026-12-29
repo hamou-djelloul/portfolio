@@ -21,6 +21,19 @@
   <meta name="description" content="Un mini-jeu en JavaScript fait pour le portfolio de Hamou Djelloul : comment on y joue et comment il marche.">
   <meta name="author" content="Hamou Djelloul">
 
+  <!-- Ce qui s'affiche quand on partage le lien (WhatsApp, LinkedIn, messages...). L'adresse de
+       l'image doit être complète, avec le nom du site -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Portfolio de Hamou Djelloul">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Robotnik attaque, le mini-jeu · Hamou Djelloul">
+  <meta property="og:description" content="Un mini-jeu en JavaScript fait pour le portfolio de Hamou Djelloul : comment on y joue et comment il marche.">
+  <meta property="og:image" content="https://hamou-djelloul.github.io/portfolio/assets/img/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hamou Djelloul, étudiant en BTS SIO option SLAM, cherche du travail et une alternance">
+  <meta name="twitter:card" content="summary_large_image">
+
   <!-- Icône de l'onglet : theme.js met la bleue en mode sombre -->
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 
@@ -181,6 +194,7 @@
             <li>De temps en temps, un outil tombe. Si on l'attrape, une lettre est réparée.</li>
             <li>On peut mettre la partie en pause, puis la reprendre ou la quitter.</li>
             <li>Le meilleur temps est gardé dans le navigateur du visiteur.</li>
+            <li>Il y a des petits sons, et un bouton pour les couper.</li>
           </ul>
           <h2 class="etiquette">Côté technique</h2>
           <ul class="liste-carres">
@@ -190,8 +204,12 @@
               touchent, puis redessine tout.
             </li>
             <li>
-              Aucune bibliothèque : tout est dans un seul fichier JavaScript, avec les réglages (vitesse, nombre
-              de bombes, phrases de Robotnik) au début.
+              Aucune bibliothèque : le jeu est dans un fichier JavaScript, avec les réglages (vitesse, nombre de
+              bombes, phrases de Robotnik) au début.
+            </li>
+            <li>
+              Les sons sont dans un deuxième fichier. Il n'y a aucun fichier audio à télécharger, c'est le
+              navigateur qui fabrique les notes et les bruits.
             </li>
             <li>Il s'adapte à l'ordinateur et au téléphone, et il suit le mode clair ou sombre du site.</li>
             <li>Il se met en pause tout seul si on change d'onglet.</li>
